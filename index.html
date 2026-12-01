@@ -1,724 +1,83 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>CV modular para ATS</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#E8ECF1;--surface:#FFFFFF;--ink:#14202E;--muted:#556275;--line:#CCD4DE;--field:#F4F6F9;
-  --accent:#2B3FD6;--on-accent:#FFFFFF;--mark:#FFE45C;--ok:#12775A;--warn:#A64B05;--bad:#B3261E;
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#0F141B;--surface:#18202B;--ink:#E7ECF2;--muted:#9AA7B8;--line:#2B3646;--field:#111821;
-    --accent:#93A2FF;--on-accent:#0D1330;--ok:#4CC9A0;--warn:#F0A35E;--bad:#FF8A80;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0F141B;--surface:#18202B;--ink:#E7ECF2;--muted:#9AA7B8;--line:#2B3646;--field:#111821;
-  --accent:#93A2FF;--on-accent:#0D1330;--ok:#4CC9A0;--warn:#F0A35E;--bad:#FF8A80;
-}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*,*::before,*::after{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 "Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:76px}
-button,input,select,textarea{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-[hidden]{display:none!important}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CV modular para ATS</title>
+  <meta name="description" content="Crea un currículum compatible con sistemas ATS armándolo por módulos. Incluye ejemplos, análisis de palabras clave y exportación a PDF.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
-/* Cabecera */
-.top{max-width:1280px;margin:0 auto;padding:16px 16px 8px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
-.top h1{font:700 1.7rem/1.05 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em;margin:0}
-.top p{margin:6px 0 0;color:var(--muted);font-size:.92rem;max-width:48ch}
-.actions{display:flex;flex-wrap:wrap;gap:8px;width:100%}
-.actions select{flex:1 1 100%}
-.actions .btn{flex:1 1 auto}
-.btn,select,textarea,input[type=text],input[type=email],input[type=tel]{border-radius:8px}
-.btn{min-height:44px;padding:10px 16px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-weight:600;font-size:.95rem}
-.btn:hover{border-color:var(--accent)}
-.btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
-.btn.ghost{border-style:dashed;background:transparent;width:100%;color:var(--muted)}
-.btn.ghost:hover{color:var(--ink)}
-select{min-height:44px;padding:8px 12px;border:1px solid var(--line);background:var(--surface)}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
-/* Estructura */
-.layout{max-width:1280px;margin:0 auto;padding:8px 16px 24px}
-.pane{display:none}
-body[data-view="edit"] #paneEdit,
-body[data-view="ats"] #paneAts,
-body[data-view="preview"] #panePreview{display:block}
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-.tabs button{flex:1;min-height:56px;border:0;background:none;cursor:pointer;font-weight:600;font-size:.92rem;color:var(--muted);border-top:3px solid transparent;display:flex;align-items:center;justify-content:center;gap:8px}
-.tabs button[aria-selected="true"]{color:var(--ink);border-top-color:var(--accent)}
-.badge{font-size:.78rem;background:var(--field);border:1px solid var(--line);border-radius:99px;padding:1px 8px}
-
-/* Módulos */
-.mod{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
-.mh{display:flex;align-items:center;gap:2px;padding:2px 6px 2px 2px}
-.mt{flex:1;display:flex;align-items:center;gap:8px;background:none;border:0;cursor:pointer;text-align:left;min-height:48px;padding:6px 10px;border-radius:8px;font:600 1.02rem "Bricolage Grotesque",system-ui,sans-serif}
-.mt svg{flex:none;transition:transform .15s}
-.mt[aria-expanded="true"] svg{transform:rotate(90deg)}
-.cnt{font:500 .78rem "Public Sans",system-ui,sans-serif;color:var(--muted);background:var(--field);border:1px solid var(--line);padding:1px 8px;border-radius:99px}
-.ibtn{flex:none;width:40px;height:40px;display:grid;place-items:center;background:none;border:0;border-radius:8px;color:var(--muted);cursor:pointer}
-.ibtn:hover:not(:disabled){background:var(--field);color:var(--ink)}
-.ibtn:disabled{opacity:.3;cursor:default}
-.mb{padding:0 14px 14px}
-.tip{margin:0 0 8px;color:var(--muted);font-size:.92rem}
-details.ex{margin:0 0 12px;font-size:.9rem}
-details.ex summary{cursor:pointer;color:var(--accent);font-weight:600;min-height:32px;display:flex;align-items:center}
-details.ex p{margin:6px 0;padding:6px 10px;border-left:3px solid var(--line);background:var(--field);border-radius:0 6px 6px 0}
-details.ex p.good{border-left-color:var(--ok)}
-details.ex p.bad{border-left-color:var(--bad)}
-.it{border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:10px;background:var(--field)}
-.ith{display:flex;align-items:center;justify-content:space-between;margin:-4px -4px 6px 0}
-.ithl{font-weight:600;font-size:.92rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ctl{display:flex}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.grid .full{grid-column:1/-1}
-.grid label,.lbl{display:block;font-size:.8rem;font-weight:500;color:var(--muted);margin:0 0 3px}
-input[type=text],input[type=email],input[type=tel],textarea{width:100%;padding:10px;border:1px solid var(--line);background:var(--surface);font-size:16px;line-height:1.4}
-textarea{resize:vertical}
-.addbar{margin:14px 0 4px}
-.addbar h2{font:600 .95rem "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 8px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chipbtn{min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:99px;background:var(--surface);cursor:pointer;font-weight:500;font-size:.9rem}
-.chipbtn:hover{border-color:var(--accent)}
-
-/* Análisis */
-.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
-.card h2{font:600 1.1rem "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 6px}
-.scorebox{display:flex;gap:16px;align-items:center;margin-bottom:12px}
-.scorenum{font:700 3rem/1 "Bricolage Grotesque",system-ui,sans-serif;min-width:2ch}
-.meter{height:8px;border-radius:99px;background:var(--field);border:1px solid var(--line);overflow:hidden;margin-top:6px;width:min(220px,50vw)}
-.meter i{display:block;height:100%;background:var(--accent)}
-.checks{list-style:none;margin:0;padding:0}
-.checks li{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
-.checks li:first-child{border-top:0}
-.checks svg{flex:none;margin-top:2px}
-.checks strong{display:block}
-.checks span{color:var(--muted);font-size:.9rem}
-.lv-ok svg{color:var(--ok)}.lv-warn svg{color:var(--warn)}.lv-bad svg{color:var(--bad)}.lv-info svg{color:var(--muted)}
-.rowx{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:10px 0}
-.chk{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
-.chk input{width:20px;height:20px;accent-color:var(--accent)}
-.chip{display:inline-block;padding:3px 10px;border-radius:99px;font-size:.88rem;border:1px solid var(--line);color:var(--ink)}
-mark.chip{background:var(--mark);color:#14202E;border-color:#E0C73A}
-.chip.miss{background:transparent;color:var(--muted);border-style:dashed}
-.kwgrp{margin:10px 0 0}
-.kwgrp h3{font-size:.9rem;margin:0 0 6px}
-
-/* Hoja del currículum */
-.paperwrap{container-type:inline-size;max-width:860px;margin:0 auto}
-.paper{background:#fff;color:#111;font-family:Arial,Helvetica,sans-serif;font-size:clamp(11.5px,1.55cqw,14.5px);line-height:1.38;padding:2.6em 2.8em;min-height:60em;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.18),0 10px 30px rgba(0,0,0,.08)}
-.paper h1{font-size:2em;line-height:1.1;margin:0;font-weight:700}
-.paper .ph{color:#8a94a3;font-weight:400}
-.paper .p-title{font-size:1.15em;margin:.25em 0 0}
-.paper .p-contact{margin:.35em 0 0;color:#333;font-size:.95em;overflow-wrap:anywhere}
-.paper h2{font-size:1.02em;text-transform:uppercase;letter-spacing:.04em;margin:1.3em 0 .5em;padding-bottom:.2em;border-bottom:1.5px solid #111}
-.paper p{margin:.25em 0}
-.paper .entry{margin-bottom:.85em}
-.paper .row{display:flex;justify-content:space-between;gap:1em}
-.paper .date{white-space:nowrap;color:#333}
-.paper .sub{color:#333}
-.paper ul{margin:.3em 0 0;padding-left:1.3em}
-.paper li{margin:.15em 0}
-.paper mark{background:var(--mark);color:#111;border-radius:2px;padding:0 1px}
-
-/* Avisos */
-#toast{position:fixed;left:12px;right:12px;bottom:calc(68px + env(safe-area-inset-bottom,0px));z-index:40;background:var(--ink);color:var(--bg);padding:10px 12px 10px 16px;border-radius:10px;display:flex;align-items:center;gap:12px;justify-content:space-between;max-width:520px;margin:0 auto}
-#toast button{background:none;border:1px solid currentColor;border-radius:8px;min-height:36px;padding:4px 12px;cursor:pointer;font-weight:600}
-#dlg{position:fixed;inset:0;z-index:50;background:rgba(10,14,20,.6);display:grid;place-items:center;padding:16px}
-#dlg .box{background:var(--surface);border-radius:12px;padding:16px;width:min(640px,100%);max-height:90%;display:flex;flex-direction:column;gap:10px}
-#dlg textarea{min-height:40vh;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
-
-@media (min-width:1000px){
-  body{padding-bottom:24px}
-  .top{padding-top:24px}
-  .actions{width:auto;flex-wrap:nowrap}
-  .actions select{flex:0 0 auto;min-width:260px}
-  .actions .btn{flex:0 0 auto}
-  .layout{display:grid;grid-template-columns:minmax(380px,500px) minmax(0,1fr);grid-template-areas:"tabs preview" "pane preview";grid-template-rows:auto 1fr;gap:12px 24px;align-items:start}
-  .tabs{position:static;grid-area:tabs;border:1px solid var(--line);border-radius:12px;padding:0;overflow:hidden}
-  .tabs button[data-view="preview"]{display:none}
-  .tabs button{border-top:0;border-bottom:3px solid transparent;min-height:48px}
-  .tabs button[aria-selected="true"]{border-bottom-color:var(--accent)}
-  #paneEdit,#paneAts{grid-area:pane}
-  #panePreview{grid-area:preview;display:block;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
-  body[data-view="preview"] #paneEdit{display:block}
-  #toast{bottom:20px}
-}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-@media print{
-  @page{margin:14mm}
-  body{background:#fff;padding:0}
-  :root{padding:0}
-  .top,.tabs,#paneEdit,#paneAts,#toast,#dlg{display:none!important}
-  .layout{display:block;padding:0}
-  #panePreview{display:block!important;position:static!important;max-height:none!important;overflow:visible!important}
-  .paperwrap{max-width:none}
-  .paper{font-size:10.5pt;padding:0;box-shadow:none;min-height:0;border-radius:0}
-  .paper mark{background:none}
-}
-</style>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/resume.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
 </head>
 <body data-view="edit">
-<header class="top">
-  <div>
-    <h1>CV modular</h1>
-    <p>Arma tu currículum por bloques. Una sola columna, sin tablas ni gráficos: lo que un ATS sí puede leer.</p>
-  </div>
-  <div class="actions">
-    <select id="exampleSel" aria-label="Cargar un ejemplo"></select>
-    <button class="btn primary" id="btnPdf" type="button">Descargar PDF</button>
-    <button class="btn" id="btnCopy" type="button">Copiar texto</button>
-    <button class="btn" id="btnPrint" type="button">Imprimir</button>
-  </div>
-</header>
+  <noscript><p class="noscript">Este sitio necesita JavaScript para funcionar.</p></noscript>
 
-<main class="layout">
-  <nav class="tabs" role="tablist" aria-label="Vistas">
-    <button type="button" role="tab" data-view="edit" aria-selected="true">Editar</button>
-    <button type="button" role="tab" data-view="preview" aria-selected="false">Vista previa</button>
-    <button type="button" role="tab" data-view="ats" aria-selected="false">Análisis ATS <span class="badge" id="tabScore"></span></button>
-  </nav>
-
-  <section id="paneEdit" class="pane" aria-label="Editor de módulos"></section>
-
-  <section id="paneAts" class="pane" aria-label="Análisis ATS">
-    <div class="card">
-      <div id="atsScore"></div>
-      <ul class="checks" id="atsChecks"></ul>
+  <header class="top">
+    <div>
+      <h1>CV modular</h1>
+      <p>Arma tu currículum por bloques. Una sola columna, sin tablas ni gráficos: lo que un ATS sí puede leer.</p>
     </div>
-    <div class="card">
-      <h2>Compara con una oferta</h2>
-      <p class="tip">Pega el texto de la oferta y verás qué palabras clave ya tienes y cuáles faltan.</p>
-      <label class="lbl" for="job">Texto de la oferta</label>
-      <textarea id="job" rows="7" placeholder="Pega aquí la descripción del puesto"></textarea>
-      <div class="rowx">
-        <button class="btn" id="btnSampleJob" type="button">Probar con una oferta de ejemplo</button>
-        <label class="chk"><input type="checkbox" id="hl"> Resaltar en la vista previa</label>
+    <div class="actions">
+      <select id="exampleSel" aria-label="Cargar un ejemplo"></select>
+      <button class="btn primary" id="btnPdf" type="button">Descargar PDF</button>
+      <button class="btn" id="btnCopy" type="button">Copiar texto</button>
+      <button class="btn" id="btnPrint" type="button">Imprimir</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <nav class="tabs" role="tablist" aria-label="Vistas">
+      <button type="button" role="tab" data-view="edit" aria-selected="true">Editar</button>
+      <button type="button" role="tab" data-view="preview" aria-selected="false">Vista previa</button>
+      <button type="button" role="tab" data-view="ats" aria-selected="false">Análisis ATS <span class="badge" id="tabScore"></span></button>
+    </nav>
+
+    <section id="paneEdit" class="pane" aria-label="Editor de módulos"></section>
+
+    <section id="paneAts" class="pane" aria-label="Análisis ATS">
+      <div class="card">
+        <div id="atsScore"></div>
+        <ul class="checks" id="atsChecks"></ul>
       </div>
-      <div id="kwOut"></div>
+      <div class="card">
+        <h2>Compara con una oferta</h2>
+        <p class="tip">Pega el texto de la oferta y verás qué palabras clave ya tienes y cuáles faltan.</p>
+        <label class="lbl" for="job">Texto de la oferta</label>
+        <textarea id="job" rows="7" placeholder="Pega aquí la descripción del puesto"></textarea>
+        <div class="rowx">
+          <button class="btn" id="btnSampleJob" type="button">Probar con una oferta de ejemplo</button>
+          <label class="chk"><input type="checkbox" id="hl"> Resaltar en la vista previa</label>
+        </div>
+        <div id="kwOut"></div>
+      </div>
+    </section>
+
+    <section id="panePreview" class="pane" aria-label="Vista previa del currículum">
+      <div class="paperwrap"><article class="paper" id="paper"></article></div>
+    </section>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+
+  <div id="dlg" hidden>
+    <div class="box" role="dialog" aria-modal="true" aria-labelledby="dlgT">
+      <strong id="dlgT">Texto de tu currículum</strong>
+      <textarea id="dlgText" readonly></textarea>
+      <button class="btn primary" id="dlgClose" type="button">Cerrar</button>
     </div>
-  </section>
-
-  <section id="panePreview" class="pane" aria-label="Vista previa del currículum">
-    <div class="paperwrap"><article class="paper" id="paper"></article></div>
-  </section>
-</main>
-
-<div id="toast" role="status" aria-live="polite" hidden></div>
-<div id="dlg" hidden>
-  <div class="box" role="dialog" aria-modal="true" aria-labelledby="dlgT">
-    <strong id="dlgT">Texto de tu currículum</strong>
-    <textarea id="dlgText" readonly></textarea>
-    <button class="btn primary" id="dlgClose" type="button">Cerrar</button>
   </div>
-</div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script>
-(function(){
-'use strict';
-var KEY='cv-modular-v1';
-var $=function(s){return document.querySelector(s)};
-var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
-var norm=function(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()};
-var stem=function(w){return w.length>4?w.replace(/(es|s)$/,''):w};
-var lines=function(s){return String(s||'').split('\n').map(function(x){return x.trim()}).filter(Boolean)};
-var nonEmpty=function(o){return Object.keys(o).some(function(k){return String(o[k]).trim()})};
-var clone=function(o){return JSON.parse(JSON.stringify(o))};
-var dates=function(a,b){a=(a||'').trim();b=(b||'').trim();return a&&b?a+' – '+b:(a||b)};
-var ico=function(d,s){s=s||18;return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>'};
-var I={chev:'<path d="M9 6l6 6-6 6"/>',up:'<path d="M6 15l6-6 6 6"/>',down:'<path d="M6 9l6 6 6-6"/>',trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',plus:'<path d="M12 5v14M5 12h14"/>',
- ok:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>',warn:'<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.5v.01"/>',bad:'<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/>'};
-
-/* ---------- Definición de módulos ---------- */
-var MODS={
- contact:{title:'Datos de contacto',kind:'single',fixed:true,
-  tip:'Escríbelos como texto normal dentro del documento. Muchos ATS ignoran lo que va en encabezados, pies de página o imágenes.',
-  good:'Camila Rojas | Bogotá, Colombia | 300 000 0000 | camila@correo.com',
-  bad:'Íconos de teléfono y sobre, o un código QR en lugar del número y el correo.',
-  fields:[{k:'nombre',l:'Nombre completo',ph:'Camila Rojas',full:1},{k:'titular',l:'Titular profesional',ph:'Desarrolladora full stack',full:1},{k:'email',l:'Correo',ph:'nombre@correo.com',inp:'email'},{k:'telefono',l:'Teléfono',ph:'+57 300 000 0000',inp:'tel'},{k:'ciudad',l:'Ciudad y país',ph:'Bogotá, Colombia'},{k:'linkedin',l:'LinkedIn',ph:'linkedin.com/in/tu-perfil'},{k:'web',l:'Portafolio o GitHub',ph:'github.com/usuario',full:1}]},
- summary:{title:'Resumen profesional',heading:'Resumen profesional',kind:'single',
-  tip:'Dos a cuatro líneas: tu perfil, años de experiencia y herramientas clave. Usa las mismas palabras que la oferta.',
-  good:'Desarrolladora full stack con 5 años de experiencia en React y Node.js. Reduje un 40 % el tiempo de carga de una plataforma con 200 000 usuarios.',
-  bad:'Persona proactiva, responsable y apasionada, en busca de nuevos retos.',
-  fields:[{k:'texto',l:'Resumen',ta:5,full:1,ph:'Perfil + años de experiencia + herramientas + un resultado medible'}]},
- experience:{title:'Experiencia profesional',heading:'Experiencia profesional',kind:'list',label:'puesto',add:'Añadir experiencia',
-  tip:'Orden cronológico inverso. Cada logro en una línea: verbo de acción, qué hiciste y con qué resultado.',
-  good:'Reduje un 40 % el tiempo de carga al migrar el catálogo a renderizado en servidor.',
-  bad:'Responsable de tareas de desarrollo y apoyo al equipo.',
-  fields:[{k:'puesto',l:'Puesto',ph:'Desarrolladora full stack',full:1},{k:'empresa',l:'Empresa',ph:'Nombre de la empresa'},{k:'lugar',l:'Ciudad o modalidad',ph:'Remoto'},{k:'inicio',l:'Inicio',ph:'Ene 2021'},{k:'fin',l:'Fin',ph:'Actual'},{k:'logros',l:'Logros (uno por línea)',ta:5,full:1,ph:'Reduje el tiempo de entrega un 25 % al...'}]},
- education:{title:'Educación',heading:'Educación',kind:'list',label:'titulo',add:'Añadir estudio',
-  tip:'Título, institución y año. Escribe el nombre completo del título, sin siglas sueltas.',
-  good:'Ingeniería de Sistemas | Universidad Nacional de Colombia | 2019',
-  bad:'Una imagen escaneada del diploma.',
-  fields:[{k:'titulo',l:'Título',ph:'Ingeniería de Sistemas',full:1},{k:'institucion',l:'Institución',ph:'Universidad'},{k:'lugar',l:'Ciudad',ph:'Bogotá'},{k:'inicio',l:'Inicio',ph:'2014'},{k:'fin',l:'Fin',ph:'2019'},{k:'detalle',l:'Detalle (opcional)',ph:'Mención, tesis, promedio',full:1}]},
- skills:{title:'Habilidades',heading:'Habilidades',kind:'list',label:'categoria',add:'Añadir categoría',
-  tip:'Agrupa por categoría y separa con comas. Usa el nombre exacto de la herramienta, tal como aparece en las ofertas.',
-  good:'Lenguajes: JavaScript, TypeScript, Python, SQL',
-  bad:'JavaScript ★★★★☆. El ATS no interpreta barras ni estrellas de nivel.',
-  fields:[{k:'categoria',l:'Categoría',ph:'Lenguajes',full:1},{k:'lista',l:'Habilidades (separadas por comas)',ph:'JavaScript, TypeScript, Python',ta:2,full:1}]},
- projects:{title:'Proyectos',heading:'Proyectos',kind:'list',label:'nombre',add:'Añadir proyecto',
-  tip:'Ideal si tienes poca experiencia laboral. Di qué construiste, con qué y qué resultado tuvo.',
-  good:'Panel de métricas open source | github.com/usuario/panel. Adoptado por 25 equipos.',
-  bad:'Proyecto personal de programación.',
-  fields:[{k:'nombre',l:'Nombre del proyecto',ph:'Panel de métricas',full:1},{k:'enlace',l:'Enlace (opcional)',ph:'github.com/usuario/proyecto',full:1},{k:'descripcion',l:'Descripción (una línea por punto)',ta:3,full:1}]},
- certs:{title:'Certificaciones',heading:'Certificaciones',kind:'list',label:'nombre',add:'Añadir certificación',
-  tip:'Nombre completo de la certificación, entidad que la emite y año.',
-  good:'AWS Certified Developer – Associate, Amazon Web Services (2023)',
-  bad:'Certificado AWS.',
-  fields:[{k:'nombre',l:'Certificación',ph:'Google Analytics Certification',full:1},{k:'emisor',l:'Entidad',ph:'Google'},{k:'anio',l:'Año',ph:'2023'}]},
- languages:{title:'Idiomas',heading:'Idiomas',kind:'list',label:'idioma',add:'Añadir idioma',
-  tip:'Idioma y nivel escrito en texto. Si puedes, añade el nivel del marco europeo (A1 a C2).',
-  good:'Inglés: avanzado (C1)',
-  bad:'Inglés con cinco círculos rellenos.',
-  fields:[{k:'idioma',l:'Idioma',ph:'Inglés'},{k:'nivel',l:'Nivel',ph:'Avanzado (C1)'}]},
- achievements:{title:'Logros y reconocimientos',heading:'Logros y reconocimientos',kind:'single',
-  tip:'Premios, publicaciones o reconocimientos. Uno por línea, con año y entidad.',
-  good:'Premio a la Mejor Campaña Digital, Asociación de Marketing Digital, 2023',
-  bad:'Empleado destacado.',
-  fields:[{k:'texto',l:'Uno por línea',ta:4,full:1}]}
-};
-var ALL=Object.keys(MODS);
-function blankItem(t){var o={};MODS[t].fields.forEach(function(f){o[f.k]=''});return o}
-function blankData(){var d={};ALL.forEach(function(t){d[t]=MODS[t].kind==='single'?blankItem(t):[]});return d}
-function mk(order,part){var d=blankData();for(var k in part)d[k]=part[k];return {order:order,data:d}}
-
-/* ---------- Ejemplos ---------- */
-var X=function(puesto,empresa,lugar,inicio,fin,logros){return {puesto:puesto,empresa:empresa,lugar:lugar,inicio:inicio,fin:fin,logros:logros.join('\n')}};
-var E=function(titulo,institucion,lugar,inicio,fin,detalle){return {titulo:titulo,institucion:institucion,lugar:lugar,inicio:inicio,fin:fin,detalle:detalle||''}};
-var S=function(categoria,lista){return {categoria:categoria,lista:lista}};
-var P=function(nombre,enlace,desc){return {nombre:nombre,enlace:enlace,descripcion:desc.join('\n')}};
-var C=function(nombre,emisor,anio){return {nombre:nombre,emisor:emisor,anio:anio}};
-var L=function(idioma,nivel){return {idioma:idioma,nivel:nivel}};
-
-var EXAMPLES={
- dev:{name:'Desarrollo de software',build:function(){return mk(['contact','summary','experience','skills','education','projects','certs','languages'],{
-  contact:{nombre:'Camila Rojas',titular:'Desarrolladora full stack',email:'camila.rojas@correo.com',telefono:'+57 300 000 0000',ciudad:'Bogotá, Colombia',linkedin:'linkedin.com/in/camilarojas',web:'github.com/camilarojas'},
-  summary:{texto:'Desarrolladora full stack con 5 años de experiencia construyendo aplicaciones web con React, Node.js y PostgreSQL. Lideré la migración de una plataforma de comercio electrónico que atiende a 200 000 usuarios mensuales. Busco un rol de desarrollo backend en un equipo de producto.'},
-  experience:[
-   X('Desarrolladora full stack sénior','Mercadia','Remoto','Mar 2022','Actual',['Reduje un 40 % el tiempo de carga del catálogo al migrar la interfaz a renderizado en servidor con Next.js.','Diseñé una API REST en Node.js y PostgreSQL que procesa 12 000 pedidos diarios.','Automaticé las pruebas con Jest y GitHub Actions y bajé un 35 % los errores en producción.','Mentoricé a 3 desarrolladores junior y lideré las revisiones de código del equipo.']),
-   X('Desarrolladora web','Soluciones Andina','Bogotá','Ene 2020','Feb 2022',['Desarrollé 14 módulos de un sistema de facturación en React y Express usado por 80 empresas.','Optimicé consultas SQL y reduje el tiempo de generación de reportes de 45 a 8 segundos.','Integré pasarelas de pago (Stripe y PayU) con una tasa de éxito del 99,2 %.'])],
-  skills:[S('Lenguajes','JavaScript, TypeScript, Python, SQL'),S('Frameworks','React, Next.js, Node.js, Express'),S('Bases de datos','PostgreSQL, MongoDB, Redis'),S('Herramientas','Git, Docker, GitHub Actions, AWS, Jest')],
-  education:[E('Ingeniería de Sistemas','Universidad Nacional de Colombia','Bogotá','2014','2019')],
-  projects:[P('Panel de métricas open source','github.com/camilarojas/panel',['Panel de métricas en React con más de 600 estrellas en GitHub.','Creado con TypeScript y D3; adoptado por 25 equipos.'])],
-  certs:[C('AWS Certified Developer – Associate','Amazon Web Services','2023')],
-  languages:[L('Español','Nativo'),L('Inglés','Avanzado (C1)')]})}},
- mkt:{name:'Marketing digital',build:function(){return mk(['contact','summary','experience','skills','education','certs','achievements','languages'],{
-  contact:{nombre:'Mateo Vargas',titular:'Especialista en marketing digital y SEO',email:'mateo.vargas@correo.com',telefono:'+52 55 0000 0000',ciudad:'Ciudad de México, México',linkedin:'linkedin.com/in/mateovargas',web:''},
-  summary:{texto:'Especialista en marketing digital con 6 años de experiencia en SEO, campañas de pago y analítica para empresas de comercio electrónico. He gestionado presupuestos de hasta 120 000 USD anuales. Orientado a resultados medibles y al trabajo con equipos de producto y ventas.'},
-  experience:[
-   X('Líder de marketing digital','Tiendaplus','Ciudad de México','Abr 2021','Actual',['Aumenté un 85 % el tráfico orgánico en 12 meses con una estrategia de contenidos y SEO técnico.','Gestioné campañas en Google Ads y Meta Ads con un retorno de inversión publicitaria (ROAS) de 4,6.','Reduje un 28 % el costo por adquisición mediante pruebas A/B en páginas de destino.','Coordiné un equipo de 4 personas y un presupuesto anual de 120 000 USD.']),
-   X('Analista de marketing','Grupo Nova','Ciudad de México','Jun 2018','Mar 2021',['Construí paneles en Looker Studio que eliminaron 10 horas semanales de reportes manuales.','Envié campañas de correo a 150 000 suscriptores con una tasa de apertura del 32 %.','Posicioné 40 palabras clave en la primera página de Google.'])],
-  skills:[S('Marketing','SEO, SEM, marketing de contenidos, email marketing, embudos de conversión'),S('Herramientas','Google Analytics 4, Google Ads, Meta Ads, Semrush, HubSpot'),S('Analítica','Looker Studio, Excel, SQL básico, pruebas A/B')],
-  education:[E('Licenciatura en Mercadotecnia','Tecnológico de Monterrey','Monterrey','2014','2018')],
-  certs:[C('Google Analytics Certification','Google','2023'),C('Inbound Marketing','HubSpot Academy','2022')],
-  achievements:{texto:'Premio a la Mejor Campaña Digital del Año, Asociación de Marketing Digital, 2023'},
-  languages:[L('Español','Nativo'),L('Inglés','Intermedio alto (B2)')]})}},
- fin:{name:'Finanzas y administración',build:function(){return mk(['contact','summary','experience','education','skills','certs','languages'],{
-  contact:{nombre:'Lucía Fernández',titular:'Analista financiera',email:'lucia.fernandez@correo.com',telefono:'+34 600 000 000',ciudad:'Madrid, España',linkedin:'linkedin.com/in/luciafernandez',web:''},
-  summary:{texto:'Analista financiera con 7 años de experiencia en planificación presupuestaria, control de gestión y análisis de costes en empresas industriales. Experta en Excel avanzado y SAP. He reducido desviaciones presupuestarias y automatizado el cierre mensual en dos empresas.'},
-  experience:[
-   X('Analista financiera sénior','Industrias Levante','Madrid','Sep 2020','Actual',['Elaboré el presupuesto anual de 45 millones de euros y reduje la desviación media del 9 % al 3 %.','Automaticé el cierre mensual con Excel y Power Query y ahorré 3 días laborables al mes.','Identifiqué ahorros de costes por 1,2 millones de euros al analizar contratos con proveedores.','Presento el informe mensual de resultados a la dirección general.']),
-   X('Analista de control de gestión','Grupo Ibérica','Valencia','Oct 2017','Ago 2020',['Preparé informes de rentabilidad para 6 líneas de negocio con SAP y Power BI.','Concilié cuentas intercompañía por 8 millones de euros sin incidencias en auditoría.','Participé en la implantación de SAP S/4HANA en el módulo de finanzas.'])],
-  education:[E('Máster en Control de Gestión','Escuela de Organización Industrial','Madrid','','2019'),E('Grado en Administración y Dirección de Empresas','Universidad de Valencia','Valencia','2013','2017')],
-  skills:[S('Finanzas','Presupuestos, previsiones, análisis de costes, control de gestión, conciliaciones'),S('Software','Excel avanzado, Power Query, Power BI, SAP S/4HANA, Oracle'),S('Normativa','NIIF, Plan General Contable')],
-  certs:[C('Financial Modeling & Valuation Analyst (FMVA)','Corporate Finance Institute','2022')],
-  languages:[L('Español','Nativo'),L('Inglés','Avanzado (C1)'),L('Francés','Básico (A2)')]})}},
- jr:{name:'Primer empleo (recién egresado)',build:function(){return mk(['contact','summary','education','experience','projects','skills','certs','languages'],{
-  contact:{nombre:'Diego Morales',titular:'Ingeniero industrial recién egresado',email:'diego.morales@correo.com',telefono:'+51 900 000 000',ciudad:'Lima, Perú',linkedin:'linkedin.com/in/diegomorales',web:''},
-  summary:{texto:'Ingeniero industrial recién egresado con prácticas en logística y mejora de procesos. Manejo de Excel, Power BI y metodología Lean. Busco mi primera posición como analista de operaciones o de cadena de suministro.'},
-  education:[E('Ingeniería Industrial','Universidad de Lima','Lima','2019','2024','Tercio superior. Tesis: reducción de mermas en una planta de alimentos.')],
-  experience:[
-   X('Practicante de logística','Distribuidora Pacífico','Lima','Ene 2025','Jul 2025',['Reduje un 18 % el tiempo de despacho al reorganizar el flujo de picking del almacén.','Construí un tablero en Power BI para dar seguimiento a 30 indicadores de inventario.','Levanté el mapa de procesos de 3 áreas y propuse 5 mejoras, 3 de ellas implementadas.']),
-   X('Voluntario de educación financiera','Fundación Emprende Perú','Lima','Mar 2023','Dic 2023',['Capacité a 60 jóvenes de colegios públicos en finanzas personales.','Organicé 4 talleres con una asistencia promedio del 92 %.'])],
-  projects:[P('Proyecto de tesis: reducción de mermas','',['Reduje las mermas de una línea de producción del 6 % al 3,5 % con análisis de causa raíz.','Propuse un plan de control validado por el jefe de planta.'])],
-  skills:[S('Técnicas','Lean Manufacturing, 5S, mapeo de procesos (VSM), gestión de inventarios'),S('Herramientas','Excel avanzado, Power BI, SQL básico, Minitab, AutoCAD'),S('Habilidades blandas','Trabajo en equipo, comunicación, resolución de problemas')],
-  certs:[C('Lean Six Sigma Yellow Belt','Instituto Peruano de Calidad','2024')],
-  languages:[L('Español','Nativo'),L('Inglés','Intermedio (B1)')]})}},
- blank:{name:'Plantilla en blanco',build:function(){return mk(['contact','summary','experience','education','skills'],{experience:[blankItem('experience')],education:[blankItem('education')],skills:[blankItem('skills')]})}}
-};
-var SAMPLE_JOB='Buscamos desarrollador/a full stack para unirse a nuestro equipo de producto. Requisitos: 4 años de experiencia con React, TypeScript y Node.js; diseño de APIs REST; bases de datos PostgreSQL; Docker y despliegue en AWS; pruebas automatizadas y CI/CD; Git y metodologías ágiles (Scrum). Se valorará experiencia con Next.js, GraphQL y Kubernetes. Trabajarás con diseño y producto, harás revisiones de código y mentorizarás a perfiles junior. Inglés avanzado.';
-
-/* ---------- Estado ---------- */
-var state;
-function loadState(){
-  try{
-    var raw=localStorage.getItem(KEY);
-    if(raw){var s=JSON.parse(raw);if(s&&Array.isArray(s.order)&&s.data){s.data=Object.assign(blankData(),s.data);s.open=s.open||{};s.job=s.job||'';s.highlight=!!s.highlight;if(s.order[0]!=='contact')s.order=['contact'].concat(s.order.filter(function(t){return t!=='contact'}));return s}}
-  }catch(e){}
-  return null;
-}
-function saveState(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
-function fresh(id,keep){
-  var s=EXAMPLES[id].build();
-  s.job=keep?keep.job:'';s.highlight=keep?keep.highlight:false;s.open={contact:true,experience:true};
-  return s;
-}
-
-/* ---------- Texto plano ---------- */
-function resumeText(){
-  var d=state.data,out=[];
-  state.order.forEach(function(t){
-    var x=d[t],M=MODS[t],b=[];
-    if(t==='contact'){
-      var l1=[x.nombre,x.titular].filter(function(v){return v&&v.trim()});
-      var l2=[x.ciudad,x.telefono,x.email,x.linkedin,x.web].filter(function(v){return v&&v.trim()}).join(' | ');
-      out.push(l1.join('\n')+(l2?'\n'+l2:''));return;
-    }
-    if(t==='summary'||t==='achievements'){var tx=(x.texto||'').trim();if(tx)b.push(t==='summary'?tx:lines(tx).map(function(l){return '- '+l}).join('\n'))}
-    else{
-      x.filter(nonEmpty).forEach(function(it){
-        if(t==='experience')b.push([[it.puesto,dates(it.inicio,it.fin)].filter(Boolean).join(' | '),[it.empresa,it.lugar].filter(Boolean).join(' | ')].filter(Boolean).concat(lines(it.logros).map(function(l){return '- '+l})).join('\n'));
-        if(t==='education')b.push([[it.titulo,dates(it.inicio,it.fin)].filter(Boolean).join(' | '),[it.institucion,it.lugar].filter(Boolean).join(' | '),it.detalle].filter(function(v){return v&&v.trim()}).join('\n'));
-        if(t==='skills')b.push((it.categoria?it.categoria+': ':'')+it.lista);
-        if(t==='projects')b.push([[it.nombre,it.enlace].filter(Boolean).join(' | ')].concat(lines(it.descripcion).map(function(l){return '- '+l})).join('\n'));
-        if(t==='certs')b.push(it.nombre+(it.emisor?', '+it.emisor:'')+(it.anio?' ('+it.anio+')':''));
-        if(t==='languages')b.push(it.idioma+(it.nivel?': '+it.nivel:''));
-      });
-    }
-    if(b.length){
-      var sep=(t==='experience'||t==='education'||t==='projects')?'\n\n':'\n';
-      out.push(M.heading.toUpperCase()+'\n'+b.join(sep));
-    }
-  });
-  return out.join('\n\n').trim();
-}
-
-/* ---------- Palabras clave ---------- */
-var STOP=new Set(('a al algo ante con contra cual cuando de del desde donde el ella ellos en entre era es esta este esto estos fue ha han hasta la las le les lo los mas me mi mis muy ni no nos nuestra nuestro o os para pero por que se si sin sobre su sus tambien te tu tus un una uno unos y ya the and for with you your our are this that from will have has can not but all any more their they them who what when where which into over such than then also per etc buscamos busca empresa trabajo trabajaras equipo ofrecemos requisitos requeridos requerido funciones responsabilidades perfil puesto oferta candidato candidata persona personas anos ano experiencia minima minimo valorara valorable valorables deseable conocimientos conocimiento capacidad ser tener contar formar parte importante nuevo nueva nuevos area areas diferentes diversos diversas mediante dentro segun ademas asi como cada todo todos toda todas sera seran sido estar estan hacer realizar apoyar unirse harás haras').split(/\s+/));
-var KW={set:new Set(),found:[],missing:[],has:false};
-function computeKw(){
-  KW={set:new Set(),found:[],missing:[],has:false};
-  var job=(state.job||'').trim();if(job.length<30)return;
-  var freq=new Map(),re=/[\p{L}\p{N}][\p{L}\p{N}+#]*/gu,m,pos=0;
-  while((m=re.exec(job))){
-    var w=norm(m[0]);if(w.length<2||STOP.has(w)||/^\d+$/.test(w))continue;
-    var s=stem(w),e=freq.get(s);
-    if(e)e.n++;else freq.set(s,{n:1,pos:pos++,disp:m[0].toLowerCase()});
-  }
-  var top=Array.from(freq.entries()).sort(function(a,b){return b[1].n-a[1].n||a[1].pos-b[1].pos}).slice(0,24);
-  var toks=new Set(),re2=/[\p{L}\p{N}][\p{L}\p{N}+#]*/gu,t=resumeText(),m2;
-  while((m2=re2.exec(t)))toks.add(stem(norm(m2[0])));
-  KW.has=true;
-  top.forEach(function(p){KW.set.add(p[0]);(toks.has(p[0])?KW.found:KW.missing).push(p[1].disp)});
-}
-function rich(s){
-  s=String(s||'');
-  if(!state.highlight||!KW.set.size)return esc(s);
-  var re=/[\p{L}\p{N}][\p{L}\p{N}+#]*/gu,out='',last=0,m;
-  while((m=re.exec(s))){
-    out+=esc(s.slice(last,m.index));
-    out+=KW.set.has(stem(norm(m[0])))?'<mark>'+esc(m[0])+'</mark>':esc(m[0]);
-    last=m.index+m[0].length;
-  }
-  return out+esc(s.slice(last));
-}
-
-/* ---------- Vista previa ---------- */
-function bullets(s){var l=lines(s);return l.length?'<ul>'+l.map(function(x){return '<li>'+rich(x)+'</li>'}).join('')+'</ul>':''}
-function renderPaper(){
-  var d=state.data,h='';
-  state.order.forEach(function(t){
-    var x=d[t],body='';
-    if(t==='contact'){
-      var parts=[x.ciudad,x.telefono,x.email,x.linkedin,x.web].filter(function(v){return v&&v.trim()}).map(esc).join(' | ');
-      h+='<header><h1>'+(x.nombre.trim()?esc(x.nombre):'<span class="ph">Tu nombre completo</span>')+'</h1>'+(x.titular.trim()?'<p class="p-title">'+esc(x.titular)+'</p>':'')+(parts?'<p class="p-contact">'+parts+'</p>':'')+'</header>';
-      return;
-    }
-    if(t==='summary'){if(x.texto.trim())body='<p>'+rich(x.texto)+'</p>'}
-    else if(t==='achievements'){body=bullets(x.texto)}
-    else{
-      x.filter(nonEmpty).forEach(function(it){
-        if(t==='experience')body+='<div class="entry"><div class="row"><strong>'+rich(it.puesto)+'</strong><span class="date">'+esc(dates(it.inicio,it.fin))+'</span></div>'+((it.empresa||it.lugar)?'<div class="sub">'+[it.empresa,it.lugar].filter(Boolean).map(rich).join(' | ')+'</div>':'')+bullets(it.logros)+'</div>';
-        if(t==='education')body+='<div class="entry"><div class="row"><strong>'+rich(it.titulo)+'</strong><span class="date">'+esc(dates(it.inicio,it.fin))+'</span></div>'+((it.institucion||it.lugar)?'<div class="sub">'+[it.institucion,it.lugar].filter(Boolean).map(rich).join(' | ')+'</div>':'')+(it.detalle.trim()?'<p>'+rich(it.detalle)+'</p>':'')+'</div>';
-        if(t==='skills')body+='<p>'+(it.categoria?'<strong>'+rich(it.categoria)+':</strong> ':'')+rich(it.lista)+'</p>';
-        if(t==='projects')body+='<div class="entry"><div class="row"><strong>'+rich(it.nombre)+'</strong><span class="date">'+esc(it.enlace)+'</span></div>'+bullets(it.descripcion)+'</div>';
-        if(t==='certs')body+='<p><strong>'+rich(it.nombre)+'</strong>'+(it.emisor?', '+rich(it.emisor):'')+(it.anio?' ('+esc(it.anio)+')':'')+'</p>';
-        if(t==='languages')body+='<p>'+rich(it.idioma)+(it.nivel?': '+rich(it.nivel):'')+'</p>';
-      });
-    }
-    if(body)h+='<section><h2>'+MODS[t].heading+'</h2>'+body+'</section>';
-  });
-  $('#paper').innerHTML=h;
-}
-
-/* ---------- Análisis ATS ---------- */
-function analyze(){
-  var d=state.data,has=function(t){return state.order.indexOf(t)>-1},ch=[];
-  var add=function(level,title,detail){ch.push({level:level,title:title,detail:detail||''})};
-  var c=d.contact;
-  var nameOk=!!c.nombre.trim(),emailOk=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c.email.trim());
-  var hard=[],soft=[];
-  if(!nameOk)hard.push('nombre');if(!emailOk)hard.push('correo válido');
-  if(!c.telefono.trim())soft.push('teléfono');if(!c.ciudad.trim())soft.push('ciudad');
-  if(hard.length)add('bad','Contacto incompleto','Falta: '+hard.concat(soft).join(', ')+'. Sin esto el ATS no puede crear tu ficha.');
-  else if(soft.length)add('warn','Contacto casi completo','Añade: '+soft.join(', ')+'.');
-  else add('ok','Contacto completo','Nombre, correo, teléfono y ciudad en texto simple.');
-
-  var exp=has('experience')?d.experience.filter(nonEmpty):[];
-  var edu=has('education')?d.education.filter(nonEmpty):[];
-  var sk=has('skills')?d.skills.filter(nonEmpty):[];
-  var missing=[];
-  if(!exp.length)missing.push('experiencia');if(!edu.length)missing.push('educación');if(!sk.length)missing.push('habilidades');
-  if(missing.length>=2)add('bad','Faltan secciones clave','Completa: '+missing.join(', ')+'.');
-  else if(missing.length===1)add('warn','Falta una sección clave','Completa: '+missing[0]+'. Si no tienes experiencia laboral, usa Proyectos.');
-  else add('ok','Secciones clave presentes','Experiencia, educación y habilidades con encabezados estándar.');
-
-  var sm=has('summary')?(d.summary.texto||'').trim():'';
-  if(!sm)add('warn','Sin resumen profesional','Un resumen de 2 a 4 líneas ayuda a que el ATS y quien lee te ubiquen rápido.');
-  else if(sm.length<120)add('warn','Resumen muy corto','Tiene '+sm.length+' caracteres. Apunta a unos 200 a 450.');
-  else if(sm.length>600)add('warn','Resumen muy largo','Tiene '+sm.length+' caracteres. Recórtalo a 4 líneas como máximo.');
-  else add('ok','Resumen con buena extensión',sm.length+' caracteres.');
-
-  if(exp.length){
-    var noDate=exp.filter(function(it){return !it.inicio.trim()}).length;
-    add(noDate?'warn':'ok',noDate?'Experiencias sin fecha de inicio':'Fechas en todas las experiencias',noDate?'Añade al menos mes y año. El ATS usa las fechas para calcular tu trayectoria.':'');
-    var all=[];exp.forEach(function(it){all=all.concat(lines(it.logros))});
-    if(!all.length)add('bad','Sin logros en tu experiencia','Describe qué hiciste y qué resultado tuvo, en líneas separadas.');
-    else{
-      var num=all.filter(function(l){return /\d/.test(l)}).length;
-      add(num/all.length>=.5?'ok':'warn','Logros con cifras: '+num+' de '+all.length,num/all.length>=.5?'Los números hacen creíbles tus logros.':'Añade porcentajes, cantidades o plazos a más logros.');
-      var longs=all.filter(function(l){return l.length>220}).length;
-      if(longs)add('warn',longs+' logro(s) demasiado largos','Divide los que pasan de 220 caracteres.');
-    }
-  }
-  var txt=resumeText();
-  if(/[\u2190-\u21FF\u25A0-\u27BF\u2B00-\u2BFF]|[\u{1F300}-\u{1FAFF}]/u.test(txt))add('warn','Símbolos o emojis detectados','Reemplázalos por texto normal. Pueden convertirse en caracteres ilegibles.');
-  else add('ok','Solo texto simple','Sin emojis ni símbolos especiales.');
-  var words=txt.split(/\s+/).filter(Boolean).length;
-  if(words<200)add('warn','Contenido corto','Tienes '+words+' palabras. Una página suele tener entre 300 y 700.');
-  else if(words>800)add('warn','Contenido extenso','Tienes '+words+' palabras. Busca no pasar de dos páginas.');
-  else add('ok','Extensión adecuada',words+' palabras.');
-  if(KW.has){
-    var tot=KW.found.length+KW.missing.length,cov=tot?KW.found.length/tot:0;
-    add(cov>=.6?'ok':cov>=.35?'warn':'bad','Coincidencia con la oferta: '+Math.round(cov*100)+' %',KW.found.length+' de '+tot+' palabras clave aparecen en tu currículum.');
-  }else add('info','Sin oferta para comparar','Pega una oferta abajo para medir la coincidencia de palabras clave.');
-  var counted=ch.filter(function(x){return x.level!=='info'});
-  var pts=counted.reduce(function(a,x){return a+(x.level==='ok'?1:x.level==='warn'?.5:0)},0);
-  return {checks:ch,score:Math.round(pts/counted.length*100)};
-}
-function renderAts(){
-  var a=analyze();
-  var verdict=a.score>=85?'Listo para enviar':a.score>=65?'Casi listo':'Necesita ajustes';
-  $('#atsScore').innerHTML='<div class="scorebox"><div class="scorenum">'+a.score+'</div><div><strong>'+verdict+'</strong><div class="meter" role="img" aria-label="Puntaje '+a.score+' de 100"><i style="width:'+a.score+'%"></i></div></div></div>';
-  $('#atsChecks').innerHTML=a.checks.map(function(c){return '<li class="lv-'+c.level+'">'+ico(I[c.level],20)+'<div><strong>'+esc(c.title)+'</strong>'+(c.detail?'<span>'+esc(c.detail)+'</span>':'')+'</div></li>'}).join('');
-  $('#tabScore').textContent=a.score;
-  var k='';
-  if(KW.has){
-    k='<p class="tip" style="margin-top:12px">Palabras clave más repetidas en la oferta. Añade las que falten solo si de verdad las dominas.</p>';
-    k+='<div class="kwgrp"><h3>En tu currículum ('+KW.found.length+')</h3><div class="chips">'+(KW.found.map(function(w){return '<mark class="chip">'+esc(w)+'</mark>'}).join('')||'<span class="tip">Ninguna todavía.</span>')+'</div></div>';
-    k+='<div class="kwgrp"><h3>Te faltan ('+KW.missing.length+')</h3><div class="chips">'+(KW.missing.map(function(w){return '<span class="chip miss">'+esc(w)+'</span>'}).join('')||'<span class="tip">Cubres todas.</span>')+'</div></div>';
-  }
-  $('#kwOut').innerHTML=k;
-}
-
-/* ---------- Editor ---------- */
-function fieldHtml(t,i,f,val){
-  var id='f-'+t+'-'+(i==null?'s':i)+'-'+f.k;
-  var at='id="'+id+'" data-m="'+t+'"'+(i==null?'':' data-i="'+i+'"')+' data-k="'+f.k+'" placeholder="'+esc(f.ph||'')+'" autocomplete="off"';
-  var inp=f.ta?'<textarea rows="'+f.ta+'" '+at+'>'+esc(val)+'</textarea>':'<input type="'+(f.inp||'text')+'"'+(f.inp==='tel'?' inputmode="tel"':'')+(f.inp==='email'?' inputmode="email"':'')+' value="'+esc(val)+'" '+at+'>';
-  return '<div'+(f.full?' class="full"':'')+'><label for="'+id+'">'+f.l+'</label>'+inp+'</div>';
-}
-function moduleCard(t,idx){
-  var M=MODS[t],open=!!state.open[t],n=state.order.length,x=state.data[t];
-  var cnt=M.kind==='list'?'<span class="cnt">'+x.filter(nonEmpty).length+'</span>':'';
-  var ctl=M.fixed?'':'<button class="ibtn" type="button" data-act="mup" data-m="'+t+'" aria-label="Subir módulo '+M.title+'"'+(idx<=1?' disabled':'')+'>'+ico(I.up)+'</button><button class="ibtn" type="button" data-act="mdown" data-m="'+t+'" aria-label="Bajar módulo '+M.title+'"'+(idx>=n-1?' disabled':'')+'>'+ico(I.down)+'</button><button class="ibtn" type="button" data-act="mdel" data-m="'+t+'" aria-label="Quitar módulo '+M.title+'">'+ico(I.trash)+'</button>';
-  var h='<section class="mod" data-mod="'+t+'"><div class="mh"><button class="mt" type="button" data-act="toggle" data-m="'+t+'" aria-expanded="'+open+'">'+ico(I.chev)+'<span>'+M.title+'</span>'+cnt+'</button>'+ctl+'</div><div class="mb"'+(open?'':' hidden')+'>';
-  h+='<p class="tip">'+M.tip+'</p><details class="ex"><summary>Ver ejemplo</summary><p class="good"><b>Bien:</b> '+esc(M.good)+'</p><p class="bad"><b>Evita:</b> '+esc(M.bad)+'</p></details>';
-  if(M.kind==='single'){
-    h+='<div class="grid">'+M.fields.map(function(f){return fieldHtml(t,null,f,x[f.k])}).join('')+'</div>';
-  }else{
-    x.forEach(function(it,i){
-      h+='<div class="it"><div class="ith"><span class="ithl">'+esc(it[M.label]||'Nuevo elemento')+'</span><span class="ctl"><button class="ibtn" type="button" data-act="iup" data-m="'+t+'" data-i="'+i+'" aria-label="Subir elemento"'+(i===0?' disabled':'')+'>'+ico(I.up)+'</button><button class="ibtn" type="button" data-act="idown" data-m="'+t+'" data-i="'+i+'" aria-label="Bajar elemento"'+(i===x.length-1?' disabled':'')+'>'+ico(I.down)+'</button><button class="ibtn" type="button" data-act="idel" data-m="'+t+'" data-i="'+i+'" aria-label="Eliminar elemento">'+ico(I.trash)+'</button></span></div><div class="grid">'+M.fields.map(function(f){return fieldHtml(t,i,f,it[f.k])}).join('')+'</div></div>';
-    });
-    h+='<button class="btn ghost" type="button" data-act="iadd" data-m="'+t+'">'+M.add+'</button>';
-  }
-  return h+'</div></section>';
-}
-function renderEditor(){
-  var h='';
-  state.order.forEach(function(t,i){h+=moduleCard(t,i)});
-  var free=ALL.filter(function(t){return state.order.indexOf(t)<0});
-  if(free.length)h+='<div class="addbar"><h2>Añadir módulo</h2><div class="chips">'+free.map(function(t){return '<button class="chipbtn" type="button" data-act="madd" data-m="'+t+'">+ '+MODS[t].title+'</button>'}).join('')+'</div></div>';
-  $('#paneEdit').innerHTML=h;
-}
-function refresh(editor){
-  saveState();computeKw();renderPaper();renderAts();
-  if(editor)renderEditor();
-}
-
-$('#paneEdit').addEventListener('input',function(e){
-  var el=e.target,k=el.dataset.k;if(!k)return;
-  var m=el.dataset.m,i=el.dataset.i;
-  if(i!==undefined)state.data[m][+i][k]=el.value;else state.data[m][k]=el.value;
-  if(MODS[m].label===k){var lab=el.closest('.it');if(lab)lab.querySelector('.ithl').textContent=el.value.trim()||'Nuevo elemento'}
-  refresh(false);
-});
-function swap(arr,a,b){var t=arr[a];arr[a]=arr[b];arr[b]=t}
-$('#paneEdit').addEventListener('click',function(e){
-  var b=e.target.closest('[data-act]');if(!b)return;
-  var act=b.dataset.act,m=b.dataset.m,i=+b.dataset.i;
-  if(act==='toggle'){
-    state.open[m]=!state.open[m];
-    b.setAttribute('aria-expanded',state.open[m]);
-    b.closest('.mod').querySelector('.mb').hidden=!state.open[m];
-    saveState();return;
-  }
-  var idx=state.order.indexOf(m);
-  if(act==='mup'&&idx>1){swap(state.order,idx,idx-1)}
-  else if(act==='mdown'&&idx<state.order.length-1){swap(state.order,idx,idx+1)}
-  else if(act==='mdel'){state.order.splice(idx,1)}
-  else if(act==='madd'){
-    state.order.push(m);state.open[m]=true;
-    if(MODS[m].kind==='list'&&!state.data[m].length)state.data[m].push(blankItem(m));
-  }
-  else if(act==='iadd'){state.data[m].push(blankItem(m));state.open[m]=true}
-  else if(act==='idel'){state.data[m].splice(i,1)}
-  else if(act==='iup'&&i>0){swap(state.data[m],i,i-1)}
-  else if(act==='idown'&&i<state.data[m].length-1){swap(state.data[m],i,i+1)}
-  else return;
-  refresh(true);
-  if(act==='iadd'||act==='madd'){
-    var card=document.querySelector('.mod[data-mod="'+m+'"]');
-    var target=act==='iadd'?card.querySelector('.it:last-of-type input, .it:last-of-type textarea'):card;
-    if(target){if(target.scrollIntoView)target.scrollIntoView({block:'center'});if(act==='iadd')target.focus()}
-  }
-});
-
-/* ---------- Pestañas ---------- */
-function setView(v){
-  document.body.dataset.view=v;
-  document.querySelectorAll('.tabs button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.view===v)});
-  window.scrollTo(0,0);
-}
-document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){setView(b.dataset.view)})});
-
-/* ---------- Avisos y diálogo ---------- */
-var tt;
-function toast(msg,label,fn){
-  var t=$('#toast');t.innerHTML='<span>'+esc(msg)+'</span>';
-  if(label){var b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=function(){t.hidden=true;fn()};t.appendChild(b)}
-  t.hidden=false;clearTimeout(tt);tt=setTimeout(function(){t.hidden=true},6000);
-}
-function openDlg(txt){$('#dlg').hidden=false;var a=$('#dlgText');a.value=txt;a.focus();a.select()}
-function closeDlg(){$('#dlg').hidden=true}
-$('#dlgClose').onclick=closeDlg;
-$('#dlg').addEventListener('click',function(e){if(e.target===this)closeDlg()});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDlg()});
-
-/* ---------- Acciones de cabecera ---------- */
-var sel=$('#exampleSel');
-sel.innerHTML='<option value="">Cargar un ejemplo…</option>'+Object.keys(EXAMPLES).map(function(id){return '<option value="'+id+'">'+(id==='blank'?'':'Ejemplo: ')+EXAMPLES[id].name+'</option>'}).join('');
-sel.addEventListener('change',function(){
-  var id=sel.value;if(!id)return;
-  var snap=JSON.stringify(state);
-  state=fresh(id,state);sel.value='';
-  refresh(true);setView('edit');
-  toast((id==='blank'?'Plantilla en blanco cargada':'Ejemplo cargado: '+EXAMPLES[id].name),'Deshacer',function(){state=JSON.parse(snap);refresh(true)});
-});
-/* ---------- PDF con texto real (legible por ATS) ---------- */
-function buildPdf(){
-  var J=window.jspdf&&window.jspdf.jsPDF;if(!J)return null;
-  var doc=new J({unit:'pt',format:'a4'});
-  var W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight(),M=48,CW=W-2*M,y=M;
-  function need(h){if(y+h>H-M){doc.addPage();y=M}}
-  function font(bold,size,gray){doc.setFont('helvetica',bold?'bold':'normal');doc.setFontSize(size);doc.setTextColor(gray?70:17)}
-  function para(str,size,bold,gray){
-    font(bold,size,gray);
-    doc.splitTextToSize(String(str),CW).forEach(function(l){need(size*1.35);doc.text(l,M,y+size*.9);y+=size*1.35});
-  }
-  function row(left,right){
-    font(true,10.5);
-    var dw=0;if(right){font(false,10.5);dw=doc.getTextWidth(right)+12}
-    font(true,10.5);
-    var ls=doc.splitTextToSize(left||'',CW-dw);if(!ls.length)ls=[''];
-    ls.forEach(function(l,i){
-      need(14);font(true,10.5);doc.text(l,M,y+9.5);
-      if(i===0&&right){font(false,10.5);doc.text(right,W-M,y+9.5,{align:'right'})}
-      y+=14;
-    });
-  }
-  function bullet(str){
-    font(false,10.5);
-    doc.splitTextToSize(str,CW-14).forEach(function(l,i){need(14);if(i===0)doc.text('\u2022',M+3,y+9.5);doc.text(l,M+14,y+9.5);y+=13.6});
-  }
-  function head(t){
-    need(60);y+=10;font(true,10.5);doc.text(t.toUpperCase(),M,y+10);y+=15;
-    doc.setLineWidth(.8);doc.setDrawColor(17);doc.line(M,y,W-M,y);y+=7;
-  }
-  var d=state.data;
-  state.order.forEach(function(t){
-    var x=d[t];
-    if(t==='contact'){
-      para(x.nombre.trim()||'Tu nombre completo',20,true);
-      if(x.titular.trim())para(x.titular,12,false);
-      var l2=[x.ciudad,x.telefono,x.email,x.linkedin,x.web].filter(function(v){return v&&v.trim()}).join(' | ');
-      if(l2){y+=2;para(l2,10,false,true)}
-      return;
-    }
-    var any=false;
-    if(t==='summary'){if(x.texto.trim()){head(MODS[t].heading);para(x.texto,10.5,false)}return}
-    if(t==='achievements'){var ls=lines(x.texto);if(ls.length){head(MODS[t].heading);ls.forEach(bullet)}return}
-    var items=x.filter(nonEmpty);if(!items.length)return;
-    head(MODS[t].heading);
-    items.forEach(function(it){
-      if(t==='experience'){row(it.puesto,dates(it.inicio,it.fin));var s=[it.empresa,it.lugar].filter(Boolean).join(' | ');if(s)para(s,10.5,false,true);lines(it.logros).forEach(bullet);y+=6}
-      if(t==='education'){row(it.titulo,dates(it.inicio,it.fin));var s2=[it.institucion,it.lugar].filter(Boolean).join(' | ');if(s2)para(s2,10.5,false,true);if(it.detalle.trim())para(it.detalle,10.5,false);y+=6}
-      if(t==='skills')para((it.categoria?it.categoria+': ':'')+it.lista,10.5,false);
-      if(t==='projects'){row(it.nombre,it.enlace);lines(it.descripcion).forEach(bullet);y+=6}
-      if(t==='certs')para(it.nombre+(it.emisor?', '+it.emisor:'')+(it.anio?' ('+it.anio+')':''),10.5,false);
-      if(t==='languages')para(it.idioma+(it.nivel?': '+it.nivel:''),10.5,false);
-    });
-  });
-  doc.setProperties({title:'Currículum '+(d.contact.nombre||'')});
-  return doc;
-}
-$('#btnPdf').onclick=function(){
-  var doc=buildPdf();
-  if(!doc){toast('No se pudo cargar el generador de PDF. Revisa tu conexión.');return}
-  var base=norm(state.data.contact.nombre||'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-  var fname='CV-'+(base||'curriculum')+'.pdf';
-  var useDl=(window.claude&&window.claude.use)?window.claude.use('downloads'):Promise.resolve(null);
-  useDl.catch(function(){return null}).then(function(dl){
-    if(dl){
-      dl.save({filename:fname,data:doc.output('blob')}).then(function(){toast('PDF guardado')},function(e){
-        if(e&&e.code==='declined')return;
-        toast('No se pudo guardar el PDF'+(e&&e.message?': '+e.message:'.'));
-      });
-    }else{
-      try{doc.save(fname)}catch(e){toast('No se pudo descargar aquí. Abre el enlace en tu navegador.')}
-    }
-  });
-};
-$('#btnPrint').onclick=function(){
-  try{window.print()}catch(e){toast('No se pudo abrir la impresión aquí. Usa Copiar texto o imprime desde tu navegador.')}
-};
-$('#btnCopy').onclick=function(){
-  var txt=resumeText();
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(txt).then(function(){toast('Texto copiado')},function(){openDlg(txt)});
-  }else openDlg(txt);
-};
-
-/* ---------- Oferta ---------- */
-$('#job').addEventListener('input',function(){state.job=this.value;saveState();computeKw();renderPaper();renderAts()});
-$('#hl').addEventListener('change',function(){state.highlight=this.checked;saveState();renderPaper()});
-$('#btnSampleJob').onclick=function(){$('#job').value=SAMPLE_JOB;state.job=SAMPLE_JOB;saveState();computeKw();renderPaper();renderAts()};
-
-/* ---------- Inicio ---------- */
-state=loadState()||fresh('dev',null);
-$('#job').value=state.job;$('#hl').checked=state.highlight;
-refresh(true);
-})();
-</script>
+  <script src="vendor/jspdf.umd.min.js" defer></script>
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>

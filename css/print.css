@@ -1,0 +1,47 @@
+/* Impresión: solo se imprime la hoja del currículum. */
+
+@page {
+  margin: 14mm;
+}
+
+body {
+  padding: 0;
+  background: #fff;
+}
+
+.top,
+.tabs,
+#paneEdit,
+#paneAts,
+#toast,
+#dlg {
+  display: none !important;
+}
+
+.layout {
+  display: block;
+  padding: 0;
+}
+
+#panePreview {
+  display: block !important;
+  position: static !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+.paperwrap {
+  max-width: none;
+}
+
+.paper {
+  min-height: 0;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+  font-size: 10.5pt;
+}
+
+.paper mark {
+  background: none;
+}

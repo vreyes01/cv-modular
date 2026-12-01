@@ -1,0 +1,170 @@
+/**
+ * Definición de los módulos del currículum.
+ *
+ * Cada módulo describe su título, su ayuda para el usuario y los campos del formulario.
+ *  - kind "single": un solo bloque de campos (contacto, resumen, logros).
+ *  - kind "list":   lista de elementos repetibles (experiencia, estudios, etc.).
+ *
+ * Campos: k = clave, l = etiqueta, ph = ejemplo, full = ancho completo,
+ *         ta = filas si es área de texto, inp = tipo de input (email, tel).
+ */
+
+export const MODULES = {
+  contact: {
+    title: 'Datos de contacto',
+    kind: 'single',
+    fixed: true,
+    tip: 'Escríbelos como texto normal dentro del documento. Muchos ATS ignoran lo que va en encabezados, pies de página o imágenes.',
+    good: 'Camila Rojas | Bogotá, Colombia | 300 000 0000 | camila@correo.com',
+    bad: 'Íconos de teléfono y sobre, o un código QR en lugar del número y el correo.',
+    fields: [
+      { k: 'nombre', l: 'Nombre completo', ph: 'Camila Rojas', full: true },
+      { k: 'titular', l: 'Titular profesional', ph: 'Desarrolladora full stack', full: true },
+      { k: 'email', l: 'Correo', ph: 'nombre@correo.com', inp: 'email' },
+      { k: 'telefono', l: 'Teléfono', ph: '+57 300 000 0000', inp: 'tel' },
+      { k: 'ciudad', l: 'Ciudad y país', ph: 'Bogotá, Colombia' },
+      { k: 'linkedin', l: 'LinkedIn', ph: 'linkedin.com/in/tu-perfil' },
+      { k: 'web', l: 'Portafolio o GitHub', ph: 'github.com/usuario', full: true },
+    ],
+  },
+
+  summary: {
+    title: 'Resumen profesional',
+    heading: 'Resumen profesional',
+    kind: 'single',
+    tip: 'Dos a cuatro líneas: tu perfil, años de experiencia y herramientas clave. Usa las mismas palabras que la oferta.',
+    good: 'Desarrolladora full stack con 5 años de experiencia en React y Node.js. Reduje un 40 % el tiempo de carga de una plataforma con 200 000 usuarios.',
+    bad: 'Persona proactiva, responsable y apasionada, en busca de nuevos retos.',
+    fields: [
+      { k: 'texto', l: 'Resumen', ta: 5, full: true, ph: 'Perfil + años de experiencia + herramientas + un resultado medible' },
+    ],
+  },
+
+  experience: {
+    title: 'Experiencia profesional',
+    heading: 'Experiencia profesional',
+    kind: 'list',
+    label: 'puesto',
+    add: 'Añadir experiencia',
+    tip: 'Orden cronológico inverso. Cada logro en una línea: verbo de acción, qué hiciste y con qué resultado.',
+    good: 'Reduje un 40 % el tiempo de carga al migrar el catálogo a renderizado en servidor.',
+    bad: 'Responsable de tareas de desarrollo y apoyo al equipo.',
+    fields: [
+      { k: 'puesto', l: 'Puesto', ph: 'Desarrolladora full stack', full: true },
+      { k: 'empresa', l: 'Empresa', ph: 'Nombre de la empresa' },
+      { k: 'lugar', l: 'Ciudad o modalidad', ph: 'Remoto' },
+      { k: 'inicio', l: 'Inicio', ph: 'Ene 2021' },
+      { k: 'fin', l: 'Fin', ph: 'Actual' },
+      { k: 'logros', l: 'Logros (uno por línea)', ta: 5, full: true, ph: 'Reduje el tiempo de entrega un 25 % al...' },
+    ],
+  },
+
+  education: {
+    title: 'Educación',
+    heading: 'Educación',
+    kind: 'list',
+    label: 'titulo',
+    add: 'Añadir estudio',
+    tip: 'Título, institución y año. Escribe el nombre completo del título, sin siglas sueltas.',
+    good: 'Ingeniería de Sistemas | Universidad Nacional de Colombia | 2019',
+    bad: 'Una imagen escaneada del diploma.',
+    fields: [
+      { k: 'titulo', l: 'Título', ph: 'Ingeniería de Sistemas', full: true },
+      { k: 'institucion', l: 'Institución', ph: 'Universidad' },
+      { k: 'lugar', l: 'Ciudad', ph: 'Bogotá' },
+      { k: 'inicio', l: 'Inicio', ph: '2014' },
+      { k: 'fin', l: 'Fin', ph: '2019' },
+      { k: 'detalle', l: 'Detalle (opcional)', ph: 'Mención, tesis, promedio', full: true },
+    ],
+  },
+
+  skills: {
+    title: 'Habilidades',
+    heading: 'Habilidades',
+    kind: 'list',
+    label: 'categoria',
+    add: 'Añadir categoría',
+    tip: 'Agrupa por categoría y separa con comas. Usa el nombre exacto de la herramienta, tal como aparece en las ofertas.',
+    good: 'Lenguajes: JavaScript, TypeScript, Python, SQL',
+    bad: 'JavaScript ★★★★☆. El ATS no interpreta barras ni estrellas de nivel.',
+    fields: [
+      { k: 'categoria', l: 'Categoría', ph: 'Lenguajes', full: true },
+      { k: 'lista', l: 'Habilidades (separadas por comas)', ph: 'JavaScript, TypeScript, Python', ta: 2, full: true },
+    ],
+  },
+
+  projects: {
+    title: 'Proyectos',
+    heading: 'Proyectos',
+    kind: 'list',
+    label: 'nombre',
+    add: 'Añadir proyecto',
+    tip: 'Ideal si tienes poca experiencia laboral. Di qué construiste, con qué y qué resultado tuvo.',
+    good: 'Panel de métricas open source | github.com/usuario/panel. Adoptado por 25 equipos.',
+    bad: 'Proyecto personal de programación.',
+    fields: [
+      { k: 'nombre', l: 'Nombre del proyecto', ph: 'Panel de métricas', full: true },
+      { k: 'enlace', l: 'Enlace (opcional)', ph: 'github.com/usuario/proyecto', full: true },
+      { k: 'descripcion', l: 'Descripción (una línea por punto)', ta: 3, full: true },
+    ],
+  },
+
+  certs: {
+    title: 'Certificaciones',
+    heading: 'Certificaciones',
+    kind: 'list',
+    label: 'nombre',
+    add: 'Añadir certificación',
+    tip: 'Nombre completo de la certificación, entidad que la emite y año.',
+    good: 'AWS Certified Developer – Associate, Amazon Web Services (2023)',
+    bad: 'Certificado AWS.',
+    fields: [
+      { k: 'nombre', l: 'Certificación', ph: 'Google Analytics Certification', full: true },
+      { k: 'emisor', l: 'Entidad', ph: 'Google' },
+      { k: 'anio', l: 'Año', ph: '2023' },
+    ],
+  },
+
+  languages: {
+    title: 'Idiomas',
+    heading: 'Idiomas',
+    kind: 'list',
+    label: 'idioma',
+    add: 'Añadir idioma',
+    tip: 'Idioma y nivel escrito en texto. Si puedes, añade el nivel del marco europeo (A1 a C2).',
+    good: 'Inglés: avanzado (C1)',
+    bad: 'Inglés con cinco círculos rellenos.',
+    fields: [
+      { k: 'idioma', l: 'Idioma', ph: 'Inglés' },
+      { k: 'nivel', l: 'Nivel', ph: 'Avanzado (C1)' },
+    ],
+  },
+
+  achievements: {
+    title: 'Logros y reconocimientos',
+    heading: 'Logros y reconocimientos',
+    kind: 'single',
+    tip: 'Premios, publicaciones o reconocimientos. Uno por línea, con año y entidad.',
+    good: 'Premio a la Mejor Campaña Digital, Asociación de Marketing Digital, 2023',
+    bad: 'Empleado destacado.',
+    fields: [{ k: 'texto', l: 'Uno por línea', ta: 4, full: true }],
+  },
+};
+
+export const MODULE_IDS = Object.keys(MODULES);
+
+/** Registro vacío para un módulo: todos sus campos en texto vacío. */
+export const blankItem = (id) =>
+  Object.fromEntries(MODULES[id].fields.map((field) => [field.k, '']));
+
+/** Datos vacíos para todos los módulos. */
+export const blankData = () =>
+  Object.fromEntries(
+    MODULE_IDS.map((id) => [id, MODULES[id].kind === 'single' ? blankItem(id) : []]),
+  );
+
+/** Crea un currículum con el orden de módulos dado y los datos que se quieran precargar. */
+export const createResume = (order, partial = {}) => ({
+  order,
+  data: { ...blankData(), ...partial },
+});

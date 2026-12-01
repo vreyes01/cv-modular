@@ -1,0 +1,93 @@
+/* Hoja del currículum (vista previa).
+   Se mantiene en Arial, una columna y sin adornos para que sea fiel al PDF
+   y legible por un ATS. El tamaño de letra escala con el ancho del contenedor. */
+
+.paperwrap {
+  container-type: inline-size;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.paper {
+  min-height: 60em;
+  padding: 2.6em 2.8em;
+  border-radius: 4px;
+  background: #fff;
+  color: #111;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(11.5px, 1.55cqw, 14.5px);
+  line-height: 1.38;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18), 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.paper h1 {
+  margin: 0;
+  font-size: 2em;
+  line-height: 1.1;
+  font-weight: 700;
+}
+
+.paper .ph {
+  color: #8a94a3;
+  font-weight: 400;
+}
+
+.paper .p-title {
+  margin: 0.25em 0 0;
+  font-size: 1.15em;
+}
+
+.paper .p-contact {
+  margin: 0.35em 0 0;
+  color: #333;
+  font-size: 0.95em;
+  overflow-wrap: anywhere;
+}
+
+.paper h2 {
+  margin: 1.3em 0 0.5em;
+  padding-bottom: 0.2em;
+  border-bottom: 1.5px solid #111;
+  font-size: 1.02em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.paper p {
+  margin: 0.25em 0;
+}
+
+.paper .entry {
+  margin-bottom: 0.85em;
+}
+
+.paper .row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+}
+
+.paper .date {
+  color: #333;
+  white-space: nowrap;
+}
+
+.paper .sub {
+  color: #333;
+}
+
+.paper ul {
+  margin: 0.3em 0 0;
+  padding-left: 1.3em;
+}
+
+.paper li {
+  margin: 0.15em 0;
+}
+
+.paper mark {
+  padding: 0 1px;
+  border-radius: 2px;
+  background: var(--mark);
+  color: #111;
+}

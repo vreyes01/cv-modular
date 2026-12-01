@@ -1,0 +1,54 @@
+/* Variables de diseño: colores, tipografías y radios.
+   El modo oscuro sigue la preferencia del sistema; también se puede forzar
+   con data-theme="light" o data-theme="dark" en <html>. */
+
+:root {
+  --bg: #E8ECF1;
+  --surface: #FFFFFF;
+  --ink: #14202E;
+  --muted: #556275;
+  --line: #CCD4DE;
+  --field: #F4F6F9;
+  --accent: #2B3FD6;
+  --on-accent: #FFFFFF;
+  --mark: #FFE45C;
+  --ok: #12775A;
+  --warn: #A64B05;
+  --bad: #B3261E;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F141B;
+    --surface: #18202B;
+    --ink: #E7ECF2;
+    --muted: #9AA7B8;
+    --line: #2B3646;
+    --field: #111821;
+    --accent: #93A2FF;
+    --on-accent: #0D1330;
+    --ok: #4CC9A0;
+    --warn: #F0A35E;
+    --bad: #FF8A80;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0F141B;
+  --surface: #18202B;
+  --ink: #E7ECF2;
+  --muted: #9AA7B8;
+  --line: #2B3646;
+  --field: #111821;
+  --accent: #93A2FF;
+  --on-accent: #0D1330;
+  --ok: #4CC9A0;
+  --warn: #F0A35E;
+  --bad: #FF8A80;
+}
