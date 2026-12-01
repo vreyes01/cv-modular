@@ -1,101 +1,77 @@
 # CV modular para ATS
 
-Sitio web estático para armar un currículum por módulos y dejarlo listo para sistemas de seguimiento de candidatos (ATS). No necesita servidor, base de datos ni proceso de compilación.
+Arma tu currículum por bloques y déjalo listo para los sistemas que revisan postulaciones antes que una persona. Gratis, sin cuenta y sin instalar nada.
 
-## Qué hace
+**[Abrir el sitio →](https://vreyes01.github.io/cv-modular/)**
 
-- **Módulos**: contacto, resumen, experiencia, educación, habilidades, proyectos, certificaciones, idiomas y logros. Se pueden añadir, quitar y reordenar.
-- **Ejemplos**: cuatro currículums completos (desarrollo de software, marketing digital, finanzas y primer empleo) y una plantilla en blanco. Los datos son ficticios y de contexto chileno (personas y empresas inventadas, teléfonos `+56 9 0000 xxxx`, correos `@ejemplo.cl`).
-- **Guía por módulo**: cada bloque trae un consejo y un ejemplo de lo que sí y lo que no.
-- **Análisis ATS**: puntaje y avisos sobre contacto, secciones clave, fechas, cifras en los logros, símbolos y extensión.
-- **Comparación con una oferta**: extrae las palabras clave de una oferta y muestra cuáles faltan en el currículum.
-- **Exportación**: PDF con texto real (Helvetica, una columna), copia como texto plano e impresión.
-- Los datos se guardan solo en el navegador de cada persona (`localStorage`). Al cargar se validan y reparan; si no se pueden usar, se guarda una copia y se empieza en blanco.
-- El sitio empieza vacío: cada campo muestra un ejemplo en gris (`Ej: ...`) y la vista previa muestra en gris qué va en cada sección. Esos ejemplos no se imprimen.
-- Tema claro, oscuro o automático.
+![El editor de módulos a la izquierda y la vista previa del currículum a la derecha](assets/og-image.png)
 
-## Estructura
+## ¿Por qué un currículum "para ATS"?
 
-```
-.
-├── index.html              Página única; solo estructura y enlaces
-├── css/
-│   ├── fonts.css           @font-face de las tipografías incluidas en assets/fonts
-│   ├── tokens.css          Colores, tipografías y radios (incluye modo oscuro)
-│   ├── base.css            Reinicio y estilos de elementos HTML
-│   ├── layout.css          Cabecera, paneles y pestañas
-│   ├── components.css      Botones, módulos del editor, panel ATS, aviso y diálogo
-│   ├── resume.css          Hoja del currículum (vista previa)
-│   └── print.css           Estilos de impresión
-├── js/
-│   ├── main.js             Punto de entrada: conecta todo
-│   ├── utils.js            Funciones auxiliares
-│   ├── config/
-│   │   └── modules.js      Definición de módulos y campos
-│   ├── data/
-│   │   └── examples.js     Currículums de ejemplo y oferta de muestra
-│   ├── core/
-│   │   └── state.js        Estado y persistencia en localStorage
-│   ├── features/
-│   │   ├── editor.js       Editor de módulos
-│   │   ├── preview.js      Vista previa del currículum
-│   │   ├── resume-text.js  Conversión a texto plano
-│   │   ├── ats-checks.js   Reglas de revisión ATS (función pura)
-│   │   ├── ats-panel.js    Panel de análisis y comparación con oferta
-│   │   ├── keywords.js     Palabras clave de la oferta
-│   │   ├── pdf.js          Exportación a PDF
-│   │   └── pdf-text.js     Reemplazo de caracteres que el PDF no puede escribir
-│   └── ui/
-│       ├── icons.js        Íconos SVG
-│       ├── tabs.js         Pestañas
-│       ├── theme.js        Tema claro, oscuro o automático
-│       ├── toast.js        Avisos
-│       └── dialog.js       Diálogo de texto
-├── assets/
-│   ├── favicon.svg
-│   └── fonts/              Bricolage Grotesque y Public Sans (woff2, licencia SIL OFL)
-├── tests/                  Pruebas automáticas (node:test)
-├── .github/workflows/      Ejecuta las pruebas en cada cambio
-├── package.json
-└── vendor/
-    ├── jspdf.umd.min.js    jsPDF 2.5.1 (licencia MIT, ver jspdf.LICENSE.txt)
-    └── jspdf.LICENSE.txt
-```
+Muchas empresas usan un ATS (sistema de seguimiento de candidatos): un programa que lee tu currículum, lo convierte en texto y lo filtra antes de que lo vea una persona. Si el archivo tiene columnas, tablas, íconos o gráficos, el programa puede leerlo desordenado o saltarse partes.
 
-## Pruebas
+Este sitio arma tu currículum en **una sola columna, con texto real y encabezados estándar**, que es lo que un ATS entiende mejor.
 
-```bash
-npm test
-```
+## Qué puedes hacer
 
-Usa el ejecutor de pruebas de Node (20 o superior), sin dependencias. Cubren la carga y reparación de datos guardados, las palabras clave, los reemplazos de caracteres del PDF, el texto plano, las reglas del análisis y la vista previa. La prueba que extrae el texto del PDF necesita `pdftotext` (paquete `poppler-utils`) y se omite si no está.
+- **Armarlo por módulos.** Contacto, resumen, experiencia, educación, habilidades, proyectos, certificaciones, idiomas y logros. Agrega los que necesites, quita los que no y cámbialos de orden.
+- **Ver qué escribir en cada campo.** Los campos muestran un ejemplo en gris y cada módulo trae un consejo, con un ejemplo de lo que sí y lo que no.
+- **Partir desde un ejemplo.** Hay currículums completos de desarrollo de software, marketing digital, finanzas y primer empleo, con datos ficticios de Chile. Sirven para ver cómo queda algo terminado.
+- **Revisar tu currículum.** La pestaña *Análisis* te da un puntaje y avisos concretos: datos de contacto, secciones que faltan, fechas, logros sin cifras, símbolos raros y extensión.
+- **Compararlo con una oferta.** Pega el texto de un aviso de trabajo y verás qué palabras clave ya tienes y cuáles te faltan. Puedes resaltarlas en la vista previa.
+- **Descargarlo.** En PDF con texto seleccionable, copiado como texto plano o impreso.
 
-## Probar en local
+## Cómo usarlo
 
-El JavaScript usa módulos ES, que los navegadores no cargan al abrir el archivo directamente (`file://`). Sirve la carpeta con cualquier servidor estático:
+1. **Elige por dónde partir.** Empieza en blanco o carga un ejemplo desde el menú *Cargar un ejemplo*.
+2. **Completa tus datos.** Abre cada módulo y escribe. La vista previa se actualiza sola.
+3. **Revisa el análisis.** Corrige los avisos que tengan sentido para ti.
+4. **Pega una oferta** (opcional) para ver qué palabras clave te faltan y suma las que de verdad dominas.
+5. **Descarga el PDF.**
 
-```bash
-python3 -m http.server 8000
-```
+## Consejos para que lo lea bien un ATS
 
-Luego abre <http://localhost:8000>.
+- Escribe cada logro en una línea: un verbo de acción, qué hiciste y con qué resultado. Mejor con números: *"Reduje un 40 % el tiempo de carga"*.
+- Usa los nombres de herramientas tal como aparecen en la oferta (por ejemplo, *Power BI*, no *PBI*).
+- Indica fechas con mes y año, siempre con el mismo formato.
+- Pon el nombre, correo y teléfono como texto, no como imagen ni dentro de un encabezado.
+- Evita estrellas, barras de nivel, emojis y símbolos especiales.
+- Intenta que no pase de dos páginas.
 
-## Publicar en GitHub Pages
+## Preguntas frecuentes
 
-1. Sube el contenido del repositorio a la rama `main`.
-2. En **Settings → Pages**, elige **Deploy from a branch**, rama `main` y carpeta `/ (root)`.
-3. El sitio queda en `https://<usuario>.github.io/<repositorio>/`.
+**¿Se guardan mis datos en algún servidor?**
+No. Todo se queda en tu navegador, en tu computador o teléfono. El sitio no pide cuenta, no envía lo que escribes a ninguna parte y no carga nada de servidores externos.
 
-El archivo `.nojekyll` evita que GitHub procese el sitio con Jekyll.
+**¿Puedo seguir donde lo dejé?**
+Sí, tu currículum se guarda solo en ese navegador y lo verás igual al volver. Pero no se sincroniza entre dispositivos y se pierde si borras los datos del navegador. Descarga el PDF de vez en cuando como respaldo.
 
-## Cómo ampliarlo
+**¿El puntaje garantiza que pasaré el filtro?**
+No. Es una guía basada en buenas prácticas, no una medición de un ATS real: cada empresa usa uno distinto. Úsalo para detectar problemas, no como una promesa.
 
-- **Añadir un módulo**: define sus campos en `js/config/modules.js`, y añade cómo se escribe en `js/features/resume-text.js`, `preview.js` y `pdf.js`. Añade el módulo al arreglo de `tests/` correspondiente.
-- **Añadir un ejemplo**: agrégalo a `js/data/examples.js`; aparece solo en el menú.
-- **Cambiar colores o tipografías**: edita `css/tokens.css`.
-- **Ajustar las reglas del análisis**: `js/features/ats-checks.js`.
+**¿Por qué mi PDF cambió un símbolo?**
+El PDF usa una fuente estándar (Helvetica) que no tiene todos los símbolos. Si escribes algo como `≥` o `★`, el sitio lo reemplaza por un equivalente simple (`>=`, `*`) y te avisa cuáles cambió. Las tildes y la ñ no tienen problema.
 
-## Dependencias
+**¿Qué pasa si cargo un ejemplo y tenía datos míos?**
+Reemplaza lo que hay en pantalla, pero aparece un botón *Deshacer* durante unos segundos para volver atrás.
 
-- [jsPDF](https://github.com/parallax/jsPDF) 2.5.1, incluida en `vendor/`.
-- Tipografías Bricolage Grotesque y Public Sans, incluidas en `assets/fonts/` (subconjunto latino). El sitio no hace ninguna petición a servidores externos. La hoja del currículum y el PDF no usan esas fuentes: van en Arial y Helvetica.
+**¿Puedo cambiar de orden las secciones?**
+Sí, con las flechas de cada módulo. El contacto siempre va primero.
+
+**¿Funciona en el celular?**
+Sí. En pantallas pequeñas verás tres pestañas: *Editar*, *Vista previa* y *Análisis*.
+
+**¿Hay versión en inglés?**
+Por ahora el sitio y los encabezados del currículum están solo en español.
+
+## Reportar un problema o sugerir algo
+
+Abre un *issue* en la pestaña [Issues](https://github.com/vreyes01/cv-modular/issues) del repositorio contando qué esperabas y qué pasó.
+
+## Para quien quiera modificar el sitio
+
+Mira la [guía para desarrolladores](docs/DESARROLLO.md).
+
+## Créditos
+
+Hecho con [jsPDF](https://github.com/parallax/jsPDF) (MIT) para generar el PDF y las tipografías Bricolage Grotesque y Public Sans (SIL Open Font License). Todos los nombres, empresas, teléfonos y correos de los ejemplos son ficticios.
