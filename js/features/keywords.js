@@ -1,8 +1,12 @@
 /**
  * Palabras clave de una oferta de trabajo.
  *
- * Extrae las palabras más repetidas de la oferta (sin palabras vacías), las compara con
- * el texto del currículum y permite resaltarlas en la vista previa.
+ * Extrae los términos más relevantes de la oferta, los compara con el texto del
+ * currículum y permite resaltarlos en la vista previa.
+ *
+ * Un término es "técnico" si parece una herramienta o tecnología y no una palabra común:
+ * lleva punto, barra, símbolo o número (Node.js, CI/CD, C++, S3), es una sigla (AWS, SQL)
+ * o va en mayúscula a mitad de frase (React, Docker). Los términos técnicos van primero.
  */
 
 import { esc, normalize, stem, wordPattern } from '../utils.js';
@@ -27,6 +31,58 @@ const STOP_WORDS = new Set(
 
 const emptyResult = () => ({ terms: new Set(), found: [], missing: [], active: false });
 
+/** ¿El texto antes de `index` termina una oración (o es el inicio)? */
+function startsSentence(text, index) {
+  let i = index - 1;
+  while (i >= 0 && (text[i] === ' ' || text[i] === '\t')) i -= 1;
+  return i < 0 || /[.!?\n\r•\-–—]/.test(text[i]);
+}
+
+/** ¿Parece una herramienta o tecnología? */
+function looksTechnical(word, atSentenceStart) {
+  if (/[./+#\d]/.test(word)) return true;
+  if (/^\p{Lu}{2,}/u.test(word)) return true; // AWS, SQL, APIs
+  return !atSentenceStart && /^\p{Lu}/u.test(word);
+}
+
+/**
+ * Extrae los términos más relevantes del texto de una oferta.
+ * @returns {Array<{key: string, display: string, technical: boolean}>}
+ */
+export function extractKeywords(job, limit = MAX_KEYWORDS) {
+  const frequency = new Map();
+  let position = 0;
+
+  for (const match of job.matchAll(wordPattern())) {
+    const word = match[0];
+    const base = normalize(word);
+    if (base.length < 2 || STOP_WORDS.has(base) || /^\d+$/.test(base)) continue;
+
+    const technical = looksTechnical(word, startsSentence(job, match.index));
+    const key = stem(base);
+    const entry = frequency.get(key);
+
+    if (entry) {
+      entry.count += 1;
+      entry.technical ||= technical;
+    } else {
+      frequency.set(key, { key, count: 1, position: position++, technical, original: word });
+    }
+  }
+
+  return [...frequency.values()]
+    .sort(
+      (a, b) =>
+        Number(b.technical) - Number(a.technical) || b.count - a.count || a.position - b.position,
+    )
+    .slice(0, limit)
+    .map((entry) => ({
+      key: entry.key,
+      technical: entry.technical,
+      display: entry.technical ? entry.original : entry.original.toLowerCase(),
+    }));
+}
+
 let current = emptyResult();
 
 /** Último resultado calculado por `computeKeywords`. */
@@ -39,30 +95,14 @@ export function computeKeywords(state) {
   const job = (state.job || '').trim();
   if (job.length < MIN_JOB_LENGTH) return current;
 
-  const frequency = new Map();
-  let position = 0;
-  for (const [word] of job.matchAll(wordPattern())) {
-    const base = normalize(word);
-    if (base.length < 2 || STOP_WORDS.has(base) || /^\d+$/.test(base)) continue;
-
-    const key = stem(base);
-    const entry = frequency.get(key);
-    if (entry) entry.count += 1;
-    else frequency.set(key, { count: 1, position: position++, display: word.toLowerCase() });
-  }
-
-  const top = [...frequency.entries()]
-    .sort((a, b) => b[1].count - a[1].count || a[1].position - b[1].position)
-    .slice(0, MAX_KEYWORDS);
-
   const resumeTerms = new Set(
     Array.from(resumeToText(state).matchAll(wordPattern()), ([word]) => stem(normalize(word))),
   );
 
   current.active = true;
-  for (const [key, info] of top) {
+  for (const { key, display } of extractKeywords(job)) {
     current.terms.add(key);
-    (resumeTerms.has(key) ? current.found : current.missing).push(info.display);
+    (resumeTerms.has(key) ? current.found : current.missing).push(display);
   }
   return current;
 }

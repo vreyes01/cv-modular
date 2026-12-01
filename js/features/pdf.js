@@ -2,17 +2,24 @@
  * Exportación a PDF con jsPDF (cargado como script clásico en index.html).
  *
  * El PDF usa texto real en Helvetica y una sola columna, sin imágenes,
- * para que un ATS pueda leerlo.
+ * para que un ATS pueda leerlo. Los caracteres que Helvetica no puede escribir
+ * se reemplazan (ver pdf-text.js) y se informa de ello.
  */
 
 import { MODULES } from '../config/modules.js';
 import { formatDates, hasContent, lines, normalize } from '../utils.js';
+import { prepareForPdf, toPdfSafe } from './pdf-text.js';
+import { resumeToText } from './resume-text.js';
 
 export const PDF_LIBRARY_MISSING = 'PDF_LIBRARY_MISSING';
+export const EMPTY_RESUME = 'EMPTY_RESUME';
 
 const FONT = 'helvetica';
 const BODY_SIZE = 10.5;
 const MARGIN = 48;
+
+/** Alto aproximado (pt) que debe caber junto al título de una entrada para no dejarlo solo al final de una página. */
+const ENTRY_KEEP = 56;
 
 function createWriter() {
   const JsPdf = globalThis.jspdf?.jsPDF;
@@ -95,13 +102,17 @@ function createWriter() {
     y += points;
   };
 
-  return { doc, paragraph, row, bullet, heading, gap };
+  /** Pasa a una página nueva si no queda espacio para `height`, así un título no queda separado de su contenido. */
+  const keep = (height) => ensureSpace(height);
+
+  return { doc, paragraph, row, bullet, heading, gap, keep };
 }
 
 const joinParts = (parts, separator) => parts.filter(Boolean).join(separator);
 
 const ENTRY_WRITERS = {
   experience: (w, it) => {
+    w.keep(ENTRY_KEEP);
     w.row(it.puesto, formatDates(it.inicio, it.fin));
     const company = joinParts([it.empresa, it.lugar], ' | ');
     if (company) w.paragraph(company, BODY_SIZE, { muted: true });
@@ -109,6 +120,7 @@ const ENTRY_WRITERS = {
     w.gap(6);
   },
   education: (w, it) => {
+    w.keep(ENTRY_KEEP - 14);
     w.row(it.titulo, formatDates(it.inicio, it.fin));
     const school = joinParts([it.institucion, it.lugar], ' | ');
     if (school) w.paragraph(school, BODY_SIZE, { muted: true });
@@ -117,6 +129,7 @@ const ENTRY_WRITERS = {
   },
   skills: (w, it) => w.paragraph((it.categoria ? `${it.categoria}: ` : '') + it.lista),
   projects: (w, it) => {
+    w.keep(ENTRY_KEEP - 14);
     w.row(it.nombre, it.enlace);
     lines(it.descripcion).forEach(w.bullet);
     w.gap(6);
@@ -126,7 +139,10 @@ const ENTRY_WRITERS = {
   languages: (w, it) => w.paragraph(it.idioma + (it.nivel ? `: ${it.nivel}` : '')),
 };
 
-/** Construye el documento PDF a partir del estado. Lanza PDF_LIBRARY_MISSING si jsPDF no cargó. */
+/**
+ * Construye el documento PDF. Espera un estado ya preparado con `prepareForPdf`.
+ * Lanza PDF_LIBRARY_MISSING si jsPDF no cargó.
+ */
 export function buildPdf(state) {
   const writer = createWriter();
   const { doc, paragraph, bullet, heading, gap } = writer;
@@ -135,7 +151,7 @@ export function buildPdf(state) {
     const value = state.data[id];
 
     if (id === 'contact') {
-      paragraph(value.nombre.trim() || 'Tu nombre completo', 20, { bold: true });
+      if (value.nombre.trim()) paragraph(value.nombre, 20, { bold: true });
       if (value.titular.trim()) paragraph(value.titular, 12);
       const details = [value.ciudad, value.telefono, value.email, value.linkedin, value.web]
         .filter((part) => part && part.trim())
@@ -174,15 +190,23 @@ export function buildPdf(state) {
   return doc;
 }
 
-/** Nombre de archivo: "CV-camila-rojas.pdf". */
+/** Nombre de archivo: "CV-camila-rojas.pdf". Las letras como Ł o ệ pasan a su base (l, e). */
 export function pdfFileName(state) {
-  const slug = normalize(state.data.contact.nombre || '')
+  const slug = normalize(toPdfSafe(state.data.contact.nombre || '').text)
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
   return `CV-${slug || 'curriculum'}.pdf`;
 }
 
-/** Genera el PDF y lo descarga. */
+/**
+ * Genera el PDF y lo descarga.
+ * Lanza EMPTY_RESUME si no hay nada escrito.
+ * @returns {{replaced: Array<[string,string]>, lost: string[]}} caracteres que hubo que cambiar
+ */
 export function downloadPdf(state) {
-  buildPdf(state).save(pdfFileName(state));
+  if (!resumeToText(state)) throw new Error(EMPTY_RESUME);
+
+  const prepared = prepareForPdf(state);
+  buildPdf(prepared.state).save(pdfFileName(state));
+  return { replaced: prepared.replaced, lost: prepared.lost };
 }

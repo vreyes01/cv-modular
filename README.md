@@ -10,7 +10,9 @@ Sitio web estático para armar un currículum por módulos y dejarlo listo para 
 - **Análisis ATS**: puntaje y avisos sobre contacto, secciones clave, fechas, cifras en los logros, símbolos y extensión.
 - **Comparación con una oferta**: extrae las palabras clave de una oferta y muestra cuáles faltan en el currículum.
 - **Exportación**: PDF con texto real (Helvetica, una columna), copia como texto plano e impresión.
-- Los datos se guardan solo en el navegador de cada persona (`localStorage`).
+- Los datos se guardan solo en el navegador de cada persona (`localStorage`). Al cargar se validan y reparan; si no se pueden usar, se guarda una copia y se empieza en blanco.
+- El sitio empieza vacío: cada campo muestra un ejemplo en gris (`Ej: ...`) y la vista previa muestra en gris qué va en cada sección. Esos ejemplos no se imprimen.
+- Tema claro, oscuro o automático.
 
 ## Estructura
 
@@ -18,6 +20,7 @@ Sitio web estático para armar un currículum por módulos y dejarlo listo para 
 .
 ├── index.html              Página única; solo estructura y enlaces
 ├── css/
+│   ├── fonts.css           @font-face de las tipografías incluidas en assets/fonts
 │   ├── tokens.css          Colores, tipografías y radios (incluye modo oscuro)
 │   ├── base.css            Reinicio y estilos de elementos HTML
 │   ├── layout.css          Cabecera, paneles y pestañas
@@ -40,18 +43,32 @@ Sitio web estático para armar un currículum por módulos y dejarlo listo para 
 │   │   ├── ats-checks.js   Reglas de revisión ATS (función pura)
 │   │   ├── ats-panel.js    Panel de análisis y comparación con oferta
 │   │   ├── keywords.js     Palabras clave de la oferta
-│   │   └── pdf.js          Exportación a PDF
+│   │   ├── pdf.js          Exportación a PDF
+│   │   └── pdf-text.js     Reemplazo de caracteres que el PDF no puede escribir
 │   └── ui/
 │       ├── icons.js        Íconos SVG
 │       ├── tabs.js         Pestañas
+│       ├── theme.js        Tema claro, oscuro o automático
 │       ├── toast.js        Avisos
 │       └── dialog.js       Diálogo de texto
 ├── assets/
-│   └── favicon.svg
+│   ├── favicon.svg
+│   └── fonts/              Bricolage Grotesque y Public Sans (woff2, licencia SIL OFL)
+├── tests/                  Pruebas automáticas (node:test)
+├── .github/workflows/      Ejecuta las pruebas en cada cambio
+├── package.json
 └── vendor/
     ├── jspdf.umd.min.js    jsPDF 2.5.1 (licencia MIT, ver jspdf.LICENSE.txt)
     └── jspdf.LICENSE.txt
 ```
+
+## Pruebas
+
+```bash
+npm test
+```
+
+Usa el ejecutor de pruebas de Node (20 o superior), sin dependencias. Cubren la carga y reparación de datos guardados, las palabras clave, los reemplazos de caracteres del PDF, el texto plano, las reglas del análisis y la vista previa. La prueba que extrae el texto del PDF necesita `pdftotext` (paquete `poppler-utils`) y se omite si no está.
 
 ## Probar en local
 
@@ -73,12 +90,12 @@ El archivo `.nojekyll` evita que GitHub procese el sitio con Jekyll.
 
 ## Cómo ampliarlo
 
-- **Añadir un módulo**: define sus campos en `js/config/modules.js`, y añade cómo se escribe en `js/features/resume-text.js`, `preview.js` y `pdf.js`.
+- **Añadir un módulo**: define sus campos en `js/config/modules.js`, y añade cómo se escribe en `js/features/resume-text.js`, `preview.js` y `pdf.js`. Añade el módulo al arreglo de `tests/` correspondiente.
 - **Añadir un ejemplo**: agrégalo a `js/data/examples.js`; aparece solo en el menú.
 - **Cambiar colores o tipografías**: edita `css/tokens.css`.
 - **Ajustar las reglas del análisis**: `js/features/ats-checks.js`.
 
-## Dependencias externas
+## Dependencias
 
 - [jsPDF](https://github.com/parallax/jsPDF) 2.5.1, incluida en `vendor/`.
-- Tipografías Bricolage Grotesque y Public Sans desde Google Fonts. Si no cargan, el sitio usa la fuente del sistema. La hoja del currículum y el PDF no las usan: van en Arial y Helvetica.
+- Tipografías Bricolage Grotesque y Public Sans, incluidas en `assets/fonts/` (subconjunto latino). El sitio no hace ninguna petición a servidores externos. La hoja del currículum y el PDF no usan esas fuentes: van en Arial y Helvetica.

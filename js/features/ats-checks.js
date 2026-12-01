@@ -6,6 +6,7 @@
  */
 
 import { hasContent, lines } from '../utils.js';
+import { describePdfIssues, findPdfIssues } from './pdf-text.js';
 import { resumeToText } from './resume-text.js';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -104,6 +105,11 @@ export function analyzeResume(state, keywords) {
       'Reemplázalos por texto normal. Pueden convertirse en caracteres ilegibles.');
   } else {
     add('ok', 'Solo texto simple', 'Sin emojis ni símbolos especiales.');
+  }
+
+  const pdfIssues = findPdfIssues(text);
+  if (pdfIssues.replaced.length || pdfIssues.lost.length) {
+    add('warn', 'Caracteres que el PDF cambiará', describePdfIssues(pdfIssues));
   }
 
   const words = text.split(/\s+/).filter(Boolean).length;

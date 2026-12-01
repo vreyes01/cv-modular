@@ -7,12 +7,20 @@
  *   open:      módulos desplegados en el editor
  *   job:       texto de la oferta para comparar palabras clave
  *   highlight: resaltar palabras clave en la vista previa
+ *
+ * Todo lo que se lee del almacenamiento pasa por `sanitizeState`: aunque el dato esté
+ * incompleto, sea de una versión anterior o lo hayan editado a mano, el resultado
+ * siempre tiene la forma que el resto de la aplicación espera.
  */
 
-import { MODULE_IDS, blankData } from '../config/modules.js';
+import { MODULES, MODULE_IDS, blankData, blankItem } from '../config/modules.js';
 import { EXAMPLES } from '../data/examples.js';
 
-const STORAGE_KEY = 'cv-modular-v1';
+export const STORAGE_KEY = 'cv-modular-v1';
+export const BACKUP_KEY = 'cv-modular-v1-backup';
+
+const MAX_ITEMS_PER_LIST = 50;
+const MAX_TEXT_LENGTH = 20000;
 
 let current = null;
 
@@ -21,24 +29,94 @@ export const setState = (state) => {
   current = state;
 };
 
-/** Lee el estado guardado. Devuelve null si no hay nada o está dañado. */
-export function loadState() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return null;
-    const saved = JSON.parse(raw);
-    if (!saved || !Array.isArray(saved.order) || !saved.data) return null;
+const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
 
-    const order = saved.order.filter((id) => MODULE_IDS.includes(id) && id !== 'contact');
-    return {
-      order: ['contact', ...order],
-      data: { ...blankData(), ...saved.data },
-      open: saved.open ?? {},
-      job: saved.job ?? '',
-      highlight: Boolean(saved.highlight),
-    };
+function cleanText(value) {
+  if (typeof value === 'string') return value.slice(0, MAX_TEXT_LENGTH);
+  if (typeof value === 'number' && Number.isFinite(value)) return String(value);
+  return '';
+}
+
+/** Un registro con exactamente los campos del módulo, todos en texto. */
+function cleanRecord(moduleId, raw) {
+  const source = isObject(raw) ? raw : {};
+  const record = blankItem(moduleId);
+  for (const key of Object.keys(record)) record[key] = cleanText(source[key]);
+  return record;
+}
+
+function cleanModuleData(moduleId, raw) {
+  if (MODULES[moduleId].kind === 'single') return cleanRecord(moduleId, raw);
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .filter(isObject)
+    .slice(0, MAX_ITEMS_PER_LIST)
+    .map((item) => cleanRecord(moduleId, item));
+}
+
+/**
+ * Convierte cualquier valor en un estado válido.
+ * Devuelve null si no hay nada aprovechable (no es un objeto con módulos).
+ */
+export function sanitizeState(raw) {
+  if (!isObject(raw) || !Array.isArray(raw.order) || !isObject(raw.data)) return null;
+
+  const order = ['contact'];
+  for (const id of raw.order) {
+    if (typeof id === 'string' && MODULE_IDS.includes(id) && !order.includes(id)) order.push(id);
+  }
+
+  const data = blankData();
+  for (const id of MODULE_IDS) data[id] = cleanModuleData(id, raw.data[id]);
+
+  const open = {};
+  if (isObject(raw.open)) {
+    for (const id of MODULE_IDS) if (raw.open[id] === true) open[id] = true;
+  }
+
+  return {
+    order,
+    data,
+    open,
+    job: cleanText(raw.job),
+    highlight: raw.highlight === true,
+  };
+}
+
+/**
+ * Lee el estado guardado.
+ * Devuelve { state, status } donde status es:
+ *   "empty"   no había nada guardado
+ *   "ok"      se leyó correctamente (aunque se hayan completado campos que faltaban)
+ *   "corrupt" había datos pero no se pudieron usar; se guardó una copia en BACKUP_KEY
+ */
+export function loadState() {
+  let raw;
+  try {
+    raw = localStorage.getItem(STORAGE_KEY);
   } catch {
-    return null;
+    return { state: null, status: 'empty' };
+  }
+  if (!raw) return { state: null, status: 'empty' };
+
+  let state = null;
+  try {
+    state = sanitizeState(JSON.parse(raw));
+  } catch {
+    state = null;
+  }
+  if (state) return { state, status: 'ok' };
+
+  backupRaw(raw);
+  return { state: null, status: 'corrupt' };
+}
+
+/** Guarda una copia del dato ilegible para que no se pierda al empezar de cero. */
+export function backupRaw(raw) {
+  try {
+    localStorage.setItem(BACKUP_KEY, raw ?? localStorage.getItem(STORAGE_KEY) ?? '');
+  } catch {
+    /* sin espacio o bloqueado: no hay nada más que hacer */
   }
 }
 

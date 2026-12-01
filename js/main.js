@@ -1,15 +1,24 @@
 /** Punto de entrada: carga el estado, conecta los módulos y dibuja la interfaz. */
 
 import { EXAMPLES } from './data/examples.js';
-import { createFromExample, getState, loadState, saveState, setState } from './core/state.js';
+import {
+  backupRaw,
+  createFromExample,
+  getState,
+  loadState,
+  saveState,
+  setState,
+} from './core/state.js';
 import { initAtsPanel, renderAtsPanel, syncAtsInputs } from './features/ats-panel.js';
 import { initEditor, renderEditor } from './features/editor.js';
 import { computeKeywords } from './features/keywords.js';
-import { PDF_LIBRARY_MISSING, downloadPdf } from './features/pdf.js';
+import { EMPTY_RESUME, PDF_LIBRARY_MISSING, downloadPdf } from './features/pdf.js';
+import { describePdfIssues } from './features/pdf-text.js';
 import { renderPreview } from './features/preview.js';
 import { resumeToText } from './features/resume-text.js';
 import { initDialog, openDialog } from './ui/dialog.js';
 import { initTabs, setView } from './ui/tabs.js';
+import { initTheme } from './ui/theme.js';
 import { showToast } from './ui/toast.js';
 import { $, esc } from './utils.js';
 
@@ -54,21 +63,29 @@ function initExamples() {
   });
 }
 
+function pdfErrorMessage(error) {
+  if (error.message === EMPTY_RESUME) return 'Completa algún dato del currículum antes de descargar el PDF.';
+  if (error.message === PDF_LIBRARY_MISSING) return 'No se pudo cargar el generador de PDF. Recarga la página.';
+  return 'No se pudo generar el PDF.';
+}
+
 function initActions() {
   $('#btnPdf').addEventListener('click', () => {
     try {
-      downloadPdf(getState());
+      const issues = downloadPdf(getState());
+      const note = describePdfIssues(issues);
+      if (note) showToast(`PDF descargado. ${note}`);
     } catch (error) {
-      showToast(
-        error.message === PDF_LIBRARY_MISSING
-          ? 'No se pudo cargar el generador de PDF. Recarga la página.'
-          : 'No se pudo generar el PDF.',
-      );
+      showToast(pdfErrorMessage(error));
     }
   });
 
   $('#btnCopy').addEventListener('click', async () => {
     const text = resumeToText(getState());
+    if (!text) {
+      showToast('No hay texto para copiar todavía.');
+      return;
+    }
     try {
       await navigator.clipboard.writeText(text);
       showToast('Texto copiado');
@@ -80,9 +97,21 @@ function initActions() {
   $('#btnPrint').addEventListener('click', () => window.print());
 }
 
-function init() {
-  setState(loadState() ?? createFromExample('blank'));
+/** Si el primer dibujo falla por un error inesperado, se guarda copia de lo que había y se empieza de cero. */
+function recoverFromRenderError(error) {
+  console.error(error);
+  backupRaw();
+  setState(createFromExample('blank'));
+  syncAtsInputs(getState());
+  refresh({ editor: true });
+  showToast('No se pudo mostrar tu currículum guardado. Empezaste con una plantilla en blanco y se guardó una copia.');
+}
 
+function init() {
+  const { state, status } = loadState();
+  setState(state ?? createFromExample('blank'));
+
+  initTheme($('#btnTheme'));
   initTabs();
   initDialog();
   initExamples();
@@ -90,8 +119,17 @@ function init() {
   initEditor({ getState, onChange: (editor) => refresh({ editor }) });
   initAtsPanel({ getState, onChange: () => refresh() });
 
-  syncAtsInputs(getState());
-  refresh({ editor: true });
+  try {
+    syncAtsInputs(getState());
+    refresh({ editor: true });
+  } catch (error) {
+    recoverFromRenderError(error);
+    return;
+  }
+
+  if (status === 'corrupt') {
+    showToast('Los datos guardados estaban dañados. Empezaste con una plantilla en blanco y se guardó una copia.');
+  }
 }
 
 init();

@@ -8,10 +8,16 @@
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    /* Aplica el tema elegido antes de dibujar la página, para que no parpadee. */
+    try {
+      var theme = localStorage.getItem('cv-modular-theme');
+      if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+    } catch (e) {}
+  </script>
 
+  <link rel="preload" href="assets/fonts/public-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
@@ -32,6 +38,7 @@
       <button class="btn primary" id="btnPdf" type="button">Descargar PDF</button>
       <button class="btn" id="btnCopy" type="button">Copiar texto</button>
       <button class="btn" id="btnPrint" type="button">Imprimir</button>
+      <button class="btn" id="btnTheme" type="button">Tema: automático</button>
     </div>
   </header>
 
@@ -39,7 +46,7 @@
     <nav class="tabs" role="tablist" aria-label="Vistas">
       <button type="button" role="tab" data-view="edit" aria-selected="true">Editar</button>
       <button type="button" role="tab" data-view="preview" aria-selected="false">Vista previa</button>
-      <button type="button" role="tab" data-view="ats" aria-selected="false">Análisis ATS <span class="badge" id="tabScore"></span></button>
+      <button type="button" role="tab" data-view="ats" aria-selected="false" title="Análisis ATS">Análisis <span class="badge" id="tabScore"></span></button>
     </nav>
 
     <section id="paneEdit" class="pane" aria-label="Editor de módulos"></section>

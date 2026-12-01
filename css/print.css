@@ -51,3 +51,13 @@ body {
 .paper .ph {
   display: none;
 }
+
+/* Que un puesto o estudio no se corte entre dos páginas, ni un título quede solo al final. */
+.paper .entry,
+.paper li {
+  break-inside: avoid;
+}
+
+.paper h2 {
+  break-after: avoid;
+}
