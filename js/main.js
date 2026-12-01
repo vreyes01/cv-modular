@@ -81,7 +81,7 @@ function initActions() {
 }
 
 function init() {
-  setState(loadState() ?? createFromExample('dev'));
+  setState(loadState() ?? createFromExample('blank'));
 
   initTabs();
   initDialog();

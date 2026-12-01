@@ -18,13 +18,13 @@ export const MODULES = {
     good: 'Camila Rojas | Bogotá, Colombia | 300 000 0000 | camila@correo.com',
     bad: 'Íconos de teléfono y sobre, o un código QR en lugar del número y el correo.',
     fields: [
-      { k: 'nombre', l: 'Nombre completo', ph: 'Camila Rojas', full: true },
-      { k: 'titular', l: 'Titular profesional', ph: 'Desarrolladora full stack', full: true },
-      { k: 'email', l: 'Correo', ph: 'nombre@correo.com', inp: 'email' },
-      { k: 'telefono', l: 'Teléfono', ph: '+57 300 000 0000', inp: 'tel' },
-      { k: 'ciudad', l: 'Ciudad y país', ph: 'Bogotá, Colombia' },
-      { k: 'linkedin', l: 'LinkedIn', ph: 'linkedin.com/in/tu-perfil' },
-      { k: 'web', l: 'Portafolio o GitHub', ph: 'github.com/usuario', full: true },
+      { k: 'nombre', l: 'Nombre completo', ph: 'Ej: Camila Rojas', full: true },
+      { k: 'titular', l: 'Titular profesional', ph: 'Ej: Desarrolladora full stack', full: true },
+      { k: 'email', l: 'Correo', ph: 'Ej: nombre@correo.com', inp: 'email' },
+      { k: 'telefono', l: 'Teléfono', ph: 'Ej: +57 300 000 0000', inp: 'tel' },
+      { k: 'ciudad', l: 'Ciudad y país', ph: 'Ej: Bogotá, Colombia' },
+      { k: 'linkedin', l: 'LinkedIn', ph: 'Ej: linkedin.com/in/tu-perfil' },
+      { k: 'web', l: 'Portafolio o GitHub', ph: 'Ej: github.com/usuario', full: true },
     ],
   },
 
@@ -36,7 +36,7 @@ export const MODULES = {
     good: 'Desarrolladora full stack con 5 años de experiencia en React y Node.js. Reduje un 40 % el tiempo de carga de una plataforma con 200 000 usuarios.',
     bad: 'Persona proactiva, responsable y apasionada, en busca de nuevos retos.',
     fields: [
-      { k: 'texto', l: 'Resumen', ta: 5, full: true, ph: 'Perfil + años de experiencia + herramientas + un resultado medible' },
+      { k: 'texto', l: 'Resumen', ta: 5, full: true, ph: 'Ej: Desarrolladora full stack con 5 años de experiencia en React y Node.js. Reduje un 40 % el tiempo de carga de una plataforma con 200 000 usuarios.' },
     ],
   },
 
@@ -50,12 +50,12 @@ export const MODULES = {
     good: 'Reduje un 40 % el tiempo de carga al migrar el catálogo a renderizado en servidor.',
     bad: 'Responsable de tareas de desarrollo y apoyo al equipo.',
     fields: [
-      { k: 'puesto', l: 'Puesto', ph: 'Desarrolladora full stack', full: true },
-      { k: 'empresa', l: 'Empresa', ph: 'Nombre de la empresa' },
-      { k: 'lugar', l: 'Ciudad o modalidad', ph: 'Remoto' },
-      { k: 'inicio', l: 'Inicio', ph: 'Ene 2021' },
-      { k: 'fin', l: 'Fin', ph: 'Actual' },
-      { k: 'logros', l: 'Logros (uno por línea)', ta: 5, full: true, ph: 'Reduje el tiempo de entrega un 25 % al...' },
+      { k: 'puesto', l: 'Puesto', ph: 'Ej: Desarrolladora full stack', full: true },
+      { k: 'empresa', l: 'Empresa', ph: 'Ej: Nombre de la empresa' },
+      { k: 'lugar', l: 'Ciudad o modalidad', ph: 'Ej: Remoto' },
+      { k: 'inicio', l: 'Inicio', ph: 'Ej: Ene 2021' },
+      { k: 'fin', l: 'Fin', ph: 'Ej: Actual' },
+      { k: 'logros', l: 'Logros (uno por línea)', ta: 5, full: true, ph: 'Ej: Reduje el tiempo de entrega un 25 % al...' },
     ],
   },
 
@@ -69,12 +69,12 @@ export const MODULES = {
     good: 'Ingeniería de Sistemas | Universidad Nacional de Colombia | 2019',
     bad: 'Una imagen escaneada del diploma.',
     fields: [
-      { k: 'titulo', l: 'Título', ph: 'Ingeniería de Sistemas', full: true },
-      { k: 'institucion', l: 'Institución', ph: 'Universidad' },
-      { k: 'lugar', l: 'Ciudad', ph: 'Bogotá' },
-      { k: 'inicio', l: 'Inicio', ph: '2014' },
-      { k: 'fin', l: 'Fin', ph: '2019' },
-      { k: 'detalle', l: 'Detalle (opcional)', ph: 'Mención, tesis, promedio', full: true },
+      { k: 'titulo', l: 'Título', ph: 'Ej: Ingeniería de Sistemas', full: true },
+      { k: 'institucion', l: 'Institución', ph: 'Ej: Universidad' },
+      { k: 'lugar', l: 'Ciudad', ph: 'Ej: Bogotá' },
+      { k: 'inicio', l: 'Inicio', ph: 'Ej: 2014' },
+      { k: 'fin', l: 'Fin', ph: 'Ej: 2019' },
+      { k: 'detalle', l: 'Detalle (opcional)', ph: 'Ej: Mención, tesis, promedio', full: true },
     ],
   },
 
@@ -88,8 +88,8 @@ export const MODULES = {
     good: 'Lenguajes: JavaScript, TypeScript, Python, SQL',
     bad: 'JavaScript ★★★★☆. El ATS no interpreta barras ni estrellas de nivel.',
     fields: [
-      { k: 'categoria', l: 'Categoría', ph: 'Lenguajes', full: true },
-      { k: 'lista', l: 'Habilidades (separadas por comas)', ph: 'JavaScript, TypeScript, Python', ta: 2, full: true },
+      { k: 'categoria', l: 'Categoría', ph: 'Ej: Lenguajes', full: true },
+      { k: 'lista', l: 'Habilidades (separadas por comas)', ph: 'Ej: JavaScript, TypeScript, Python', ta: 2, full: true },
     ],
   },
 
@@ -103,8 +103,8 @@ export const MODULES = {
     good: 'Panel de métricas open source | github.com/usuario/panel. Adoptado por 25 equipos.',
     bad: 'Proyecto personal de programación.',
     fields: [
-      { k: 'nombre', l: 'Nombre del proyecto', ph: 'Panel de métricas', full: true },
-      { k: 'enlace', l: 'Enlace (opcional)', ph: 'github.com/usuario/proyecto', full: true },
+      { k: 'nombre', l: 'Nombre del proyecto', ph: 'Ej: Panel de métricas', full: true },
+      { k: 'enlace', l: 'Enlace (opcional)', ph: 'Ej: github.com/usuario/proyecto', full: true },
       { k: 'descripcion', l: 'Descripción (una línea por punto)', ta: 3, full: true },
     ],
   },
@@ -119,9 +119,9 @@ export const MODULES = {
     good: 'AWS Certified Developer – Associate, Amazon Web Services (2023)',
     bad: 'Certificado AWS.',
     fields: [
-      { k: 'nombre', l: 'Certificación', ph: 'Google Analytics Certification', full: true },
-      { k: 'emisor', l: 'Entidad', ph: 'Google' },
-      { k: 'anio', l: 'Año', ph: '2023' },
+      { k: 'nombre', l: 'Certificación', ph: 'Ej: Google Analytics Certification', full: true },
+      { k: 'emisor', l: 'Entidad', ph: 'Ej: Google' },
+      { k: 'anio', l: 'Año', ph: 'Ej: 2023' },
     ],
   },
 
@@ -135,8 +135,8 @@ export const MODULES = {
     good: 'Inglés: avanzado (C1)',
     bad: 'Inglés con cinco círculos rellenos.',
     fields: [
-      { k: 'idioma', l: 'Idioma', ph: 'Inglés' },
-      { k: 'nivel', l: 'Nivel', ph: 'Avanzado (C1)' },
+      { k: 'idioma', l: 'Idioma', ph: 'Ej: Inglés' },
+      { k: 'nivel', l: 'Nivel', ph: 'Ej: Avanzado (C1)' },
     ],
   },
 

@@ -45,3 +45,9 @@ body {
 .paper mark {
   background: none;
 }
+
+/* Los ejemplos en gris son solo una guía en pantalla. */
+.paper .ghost,
+.paper .ph {
+  display: none;
+}

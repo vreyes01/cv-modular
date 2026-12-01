@@ -91,3 +91,19 @@
   background: var(--mark);
   color: #111;
 }
+
+/* Ejemplos en gris que aparecen mientras el campo o la sección están vacíos. */
+.paper .ghost,
+.paper .ph {
+  color: #8a94a3;
+}
+
+.paper .ghost h2 {
+  border-bottom-color: #cfd5de;
+  color: #8a94a3;
+}
+
+.paper .ghost p,
+.paper p.ph {
+  font-style: italic;
+}

@@ -45,11 +45,18 @@ function renderHeader(contact) {
     .map(esc)
     .join(' | ');
 
+  const title = contact.titular.trim()
+    ? `<p class="p-title">${esc(contact.titular)}</p>`
+    : '<p class="p-title ph">Ej: Desarrolladora full stack</p>';
+  const info = details
+    ? `<p class="p-contact">${details}</p>`
+    : '<p class="p-contact ph">Ej: Bogotá, Colombia | +57 300 000 0000 | nombre@correo.com | linkedin.com/in/tu-perfil</p>';
+
   return (
     '<header>' +
     `<h1>${contact.nombre.trim() ? esc(contact.nombre) : '<span class="ph">Tu nombre completo</span>'}</h1>` +
-    (contact.titular.trim() ? `<p class="p-title">${esc(contact.titular)}</p>` : '') +
-    (details ? `<p class="p-contact">${details}</p>` : '') +
+    title +
+    info +
     '</header>'
   );
 }
@@ -68,7 +75,10 @@ function renderSection(id, value, rich) {
       .join('');
   }
 
-  return body ? `<section><h2>${MODULES[id].heading}</h2>${body}</section>` : '';
+  if (body) return `<section><h2>${MODULES[id].heading}</h2>${body}</section>`;
+
+  // Sección vacía: se muestra un ejemplo en gris de lo que va ahí. No se imprime.
+  return `<section class="ghost"><h2>${MODULES[id].heading}</h2><p>Ej: ${esc(MODULES[id].good)}</p></section>`;
 }
 
 export function renderPreview(state) {
