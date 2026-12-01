@@ -5,7 +5,7 @@ Sitio web estático para armar un currículum por módulos y dejarlo listo para 
 ## Qué hace
 
 - **Módulos**: contacto, resumen, experiencia, educación, habilidades, proyectos, certificaciones, idiomas y logros. Se pueden añadir, quitar y reordenar.
-- **Ejemplos**: cuatro currículums completos (desarrollo de software, marketing digital, finanzas y primer empleo) y una plantilla en blanco.
+- **Ejemplos**: cuatro currículums completos (desarrollo de software, marketing digital, finanzas y primer empleo) y una plantilla en blanco. Los datos son ficticios y de contexto chileno (personas y empresas inventadas, teléfonos `+56 9 0000 xxxx`, correos `@ejemplo.cl`).
 - **Guía por módulo**: cada bloque trae un consejo y un ejemplo de lo que sí y lo que no.
 - **Análisis ATS**: puntaje y avisos sobre contacto, secciones clave, fechas, cifras en los logros, símbolos y extensión.
 - **Comparación con una oferta**: extrae las palabras clave de una oferta y muestra cuáles faltan en el currículum.

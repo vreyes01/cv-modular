@@ -77,7 +77,7 @@ describe('loadState', () => {
     installStorage({ [STORAGE_KEY]: JSON.stringify(saved) });
     const { state, status } = loadState();
     assert.equal(status, 'ok');
-    assert.equal(state.data.contact.nombre, 'Camila Rojas');
+    assert.equal(state.data.contact.nombre, 'Francisca Soto Muñoz');
   });
 
   it('repara un estado incompleto en vez de fallar', () => {

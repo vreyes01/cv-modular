@@ -26,7 +26,7 @@ describe('analyzeResume', () => {
 
   it('exige un correo válido', () => {
     const state = createFromExample('dev');
-    state.data.contact.email = 'camila@';
+    state.data.contact.email = 'francisca@';
     assert.equal(find(analyze(state), 'Contacto').level, 'bad');
   });
 

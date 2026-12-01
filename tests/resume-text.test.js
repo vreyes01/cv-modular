@@ -11,9 +11,9 @@ describe('resumeToText', () => {
 
   it('arranca con nombre, titular y datos de contacto', () => {
     const lines = resumeToText(createFromExample('dev')).split('\n');
-    assert.equal(lines[0], 'Camila Rojas');
+    assert.equal(lines[0], 'Francisca Soto Muñoz');
     assert.equal(lines[1], 'Desarrolladora full stack');
-    assert.match(lines[2], /Bogotá, Colombia \| \+57 300 000 0000 \| camila\.rojas@correo\.com/);
+    assert.match(lines[2], /Santiago, Chile \| \+56 9 0000 0000 \| francisca\.soto@ejemplo\.cl/);
   });
 
   it('escribe los encabezados en mayúsculas y los logros con guion', () => {

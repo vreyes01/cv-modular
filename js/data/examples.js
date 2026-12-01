@@ -1,4 +1,10 @@
-/** Currículums de ejemplo y oferta de muestra para probar el análisis de palabras clave. */
+/**
+ * Currículums de ejemplo y oferta de muestra para probar el análisis de palabras clave.
+ *
+ * Todos los datos son ficticios y de contexto chileno: las personas y las empresas son
+ * inventadas, los teléfonos (+56 9 0000 xxxx) y los correos (@ejemplo.cl) no existen.
+ * Solo las instituciones de estudio son reales, como referencia de cómo escribirlas.
+ */
 
 import { blankItem, createResume } from '../config/modules.js';
 
@@ -23,29 +29,29 @@ export const EXAMPLES = {
         ['contact', 'summary', 'experience', 'skills', 'education', 'projects', 'certs', 'languages'],
         {
           contact: {
-            nombre: 'Camila Rojas',
+            nombre: 'Francisca Soto Muñoz',
             titular: 'Desarrolladora full stack',
-            email: 'camila.rojas@correo.com',
-            telefono: '+57 300 000 0000',
-            ciudad: 'Bogotá, Colombia',
-            linkedin: 'linkedin.com/in/camilarojas',
-            web: 'github.com/camilarojas',
+            email: 'francisca.soto@ejemplo.cl',
+            telefono: '+56 9 0000 0000',
+            ciudad: 'Santiago, Chile',
+            linkedin: 'linkedin.com/in/francisca-soto',
+            web: 'github.com/fsoto-dev',
           },
           summary: {
             texto:
-              'Desarrolladora full stack con 5 años de experiencia construyendo aplicaciones web con React, Node.js y PostgreSQL. Lideré la migración de una plataforma de comercio electrónico que atiende a 200 000 usuarios mensuales. Busco un rol de desarrollo backend en un equipo de producto.',
+              'Desarrolladora full stack con 5 años de experiencia construyendo aplicaciones web con React, Node.js y PostgreSQL. Lideré la migración de una plataforma de comercio electrónico que atiende a 200 000 usuarios mensuales en todo Chile. Busco un rol de desarrollo backend en un equipo de producto.',
           },
           experience: [
-            experience('Desarrolladora full stack sénior', 'Mercadia', 'Remoto', 'Mar 2022', 'Actual', [
+            experience('Desarrolladora full stack sénior', 'Mercado Andino', 'Remoto desde Santiago', 'Mar 2022', 'Actual', [
               'Reduje un 40 % el tiempo de carga del catálogo al migrar la interfaz a renderizado en servidor con Next.js.',
               'Diseñé una API REST en Node.js y PostgreSQL que procesa 12 000 pedidos diarios.',
               'Automaticé las pruebas con Jest y GitHub Actions y bajé un 35 % los errores en producción.',
               'Mentoricé a 3 desarrolladores junior y lideré las revisiones de código del equipo.',
             ]),
-            experience('Desarrolladora web', 'Soluciones Andina', 'Bogotá', 'Ene 2020', 'Feb 2022', [
-              'Desarrollé 14 módulos de un sistema de facturación en React y Express usado por 80 empresas.',
+            experience('Desarrolladora web', 'Soluciones Maule', 'Santiago', 'Ene 2020', 'Feb 2022', [
+              'Desarrollé 14 módulos de un sistema de facturación electrónica en React y Express, integrado con el SII y usado por 80 empresas.',
               'Optimicé consultas SQL y reduje el tiempo de generación de reportes de 45 a 8 segundos.',
-              'Integré pasarelas de pago (Stripe y PayU) con una tasa de éxito del 99,2 %.',
+              'Integré Webpay Plus y Flow con una tasa de pagos exitosos del 99,2 %.',
             ]),
           ],
           skills: [
@@ -54,9 +60,11 @@ export const EXAMPLES = {
             skill('Bases de datos', 'PostgreSQL, MongoDB, Redis'),
             skill('Herramientas', 'Git, Docker, GitHub Actions, AWS, Jest'),
           ],
-          education: [education('Ingeniería de Sistemas', 'Universidad Nacional de Colombia', 'Bogotá', '2014', '2019')],
+          education: [
+            education('Ingeniería Civil en Informática', 'Universidad Técnica Federico Santa María', 'Valparaíso', '2014', '2019'),
+          ],
           projects: [
-            project('Panel de métricas open source', 'github.com/camilarojas/panel', [
+            project('Panel de métricas open source', 'github.com/fsoto-dev/panel', [
               'Panel de métricas en React con más de 600 estrellas en GitHub.',
               'Creado con TypeScript y D3; adoptado por 25 equipos.',
             ]),
@@ -74,26 +82,27 @@ export const EXAMPLES = {
         ['contact', 'summary', 'experience', 'skills', 'education', 'certs', 'achievements', 'languages'],
         {
           contact: {
-            nombre: 'Mateo Vargas',
+            nombre: 'Matías Contreras Vidal',
             titular: 'Especialista en marketing digital y SEO',
-            email: 'mateo.vargas@correo.com',
-            telefono: '+52 55 0000 0000',
-            ciudad: 'Ciudad de México, México',
-            linkedin: 'linkedin.com/in/mateovargas',
+            email: 'matias.contreras@ejemplo.cl',
+            telefono: '+56 9 0000 1111',
+            ciudad: 'Santiago, Chile',
+            linkedin: 'linkedin.com/in/matias-contreras',
             web: '',
           },
           summary: {
             texto:
-              'Especialista en marketing digital con 6 años de experiencia en SEO, campañas de pago y analítica para empresas de comercio electrónico. He gestionado presupuestos de hasta 120 000 USD anuales. Orientado a resultados medibles y al trabajo con equipos de producto y ventas.',
+              'Especialista en marketing digital con 6 años de experiencia en SEO, campañas de pago y analítica para empresas de comercio electrónico en Chile. He gestionado presupuestos de hasta 60 millones de pesos anuales. Orientado a resultados medibles y al trabajo con equipos de producto y ventas.',
           },
           experience: [
-            experience('Líder de marketing digital', 'Tiendaplus', 'Ciudad de México', 'Abr 2021', 'Actual', [
+            experience('Líder de marketing digital', 'Tienda Pehuén', 'Santiago', 'Abr 2021', 'Actual', [
               'Aumenté un 85 % el tráfico orgánico en 12 meses con una estrategia de contenidos y SEO técnico.',
               'Gestioné campañas en Google Ads y Meta Ads con un retorno de inversión publicitaria (ROAS) de 4,6.',
+              'Planifiqué la estrategia del CyberDay y del Black Friday, con ventas 2,3 veces mayores que el año anterior.',
               'Reduje un 28 % el costo por adquisición mediante pruebas A/B en páginas de destino.',
-              'Coordiné un equipo de 4 personas y un presupuesto anual de 120 000 USD.',
+              'Coordiné un equipo de 4 personas y un presupuesto anual de 60 millones de pesos.',
             ]),
-            experience('Analista de marketing', 'Grupo Nova', 'Ciudad de México', 'Jun 2018', 'Mar 2021', [
+            experience('Analista de marketing', 'Grupo Nuevo Sur', 'Santiago', 'Jun 2018', 'Mar 2021', [
               'Construí paneles en Looker Studio que eliminaron 10 horas semanales de reportes manuales.',
               'Envié campañas de correo a 150 000 suscriptores con una tasa de apertura del 32 %.',
               'Posicioné 40 palabras clave en la primera página de Google.',
@@ -104,13 +113,13 @@ export const EXAMPLES = {
             skill('Herramientas', 'Google Analytics 4, Google Ads, Meta Ads, Semrush, HubSpot'),
             skill('Analítica', 'Looker Studio, Excel, SQL básico, pruebas A/B'),
           ],
-          education: [education('Licenciatura en Mercadotecnia', 'Tecnológico de Monterrey', 'Monterrey', '2014', '2018')],
+          education: [education('Ingeniería Comercial', 'Universidad de Concepción', 'Concepción', '2014', '2018')],
           certs: [
             cert('Google Analytics Certification', 'Google', '2023'),
             cert('Inbound Marketing', 'HubSpot Academy', '2022'),
           ],
           achievements: {
-            texto: 'Premio a la Mejor Campaña Digital del Año, Asociación de Marketing Digital, 2023',
+            texto: 'Premio a la Mejor Campaña Digital del Año, Círculo de Marketing Digital de Chile, 2023',
           },
           languages: [language('Español', 'Nativo'), language('Inglés', 'Intermedio alto (B2)')],
         },
@@ -124,82 +133,83 @@ export const EXAMPLES = {
         ['contact', 'summary', 'experience', 'education', 'skills', 'certs', 'languages'],
         {
           contact: {
-            nombre: 'Lucía Fernández',
+            nombre: 'Constanza Araya Pizarro',
             titular: 'Analista financiera',
-            email: 'lucia.fernandez@correo.com',
-            telefono: '+34 600 000 000',
-            ciudad: 'Madrid, España',
-            linkedin: 'linkedin.com/in/luciafernandez',
+            email: 'constanza.araya@ejemplo.cl',
+            telefono: '+56 9 0000 2222',
+            ciudad: 'Santiago, Chile',
+            linkedin: 'linkedin.com/in/constanza-araya',
             web: '',
           },
           summary: {
             texto:
-              'Analista financiera con 7 años de experiencia en planificación presupuestaria, control de gestión y análisis de costes en empresas industriales. Experta en Excel avanzado y SAP. He reducido desviaciones presupuestarias y automatizado el cierre mensual en dos empresas.',
+              'Analista financiera con 7 años de experiencia en planificación presupuestaria, control de gestión y análisis de costos en empresas industriales chilenas. Experta en Excel avanzado y SAP. He reducido desviaciones presupuestarias y automatizado el cierre mensual en dos empresas.',
           },
           experience: [
-            experience('Analista financiera sénior', 'Industrias Levante', 'Madrid', 'Sep 2020', 'Actual', [
-              'Elaboré el presupuesto anual de 45 millones de euros y reduje la desviación media del 9 % al 3 %.',
-              'Automaticé el cierre mensual con Excel y Power Query y ahorré 3 días laborables al mes.',
-              'Identifiqué ahorros de costes por 1,2 millones de euros al analizar contratos con proveedores.',
-              'Presento el informe mensual de resultados a la dirección general.',
+            experience('Analista financiera sénior', 'Industrias Biobío', 'Santiago', 'Sep 2020', 'Actual', [
+              'Elaboré el presupuesto anual de 18 000 millones de pesos y reduje la desviación media del 9 % al 3 %.',
+              'Automaticé el cierre mensual con Excel y Power Query y ahorré 3 días hábiles al mes.',
+              'Identifiqué ahorros de costos por 450 millones de pesos al analizar contratos con proveedores.',
+              'Presento el informe mensual de resultados al directorio.',
             ]),
-            experience('Analista de control de gestión', 'Grupo Ibérica', 'Valencia', 'Oct 2017', 'Ago 2020', [
+            experience('Analista de control de gestión', 'Grupo Austral', 'Concepción', 'Oct 2017', 'Ago 2020', [
               'Preparé informes de rentabilidad para 6 líneas de negocio con SAP y Power BI.',
-              'Concilié cuentas intercompañía por 8 millones de euros sin incidencias en auditoría.',
+              'Concilié cuentas entre empresas del grupo por 3 000 millones de pesos sin observaciones en auditoría.',
+              'Preparé la declaración mensual de IVA (Formulario 29) y su conciliación con el SII.',
               'Participé en la implantación de SAP S/4HANA en el módulo de finanzas.',
             ]),
           ],
           education: [
-            education('Máster en Control de Gestión', 'Escuela de Organización Industrial', 'Madrid', '', '2019'),
-            education('Grado en Administración y Dirección de Empresas', 'Universidad de Valencia', 'Valencia', '2013', '2017'),
+            education('Magíster en Control de Gestión', 'Universidad de Chile', 'Santiago', '', '2019'),
+            education('Ingeniería Comercial', 'Pontificia Universidad Católica de Chile', 'Santiago', '2013', '2017'),
           ],
           skills: [
-            skill('Finanzas', 'Presupuestos, previsiones, análisis de costes, control de gestión, conciliaciones'),
+            skill('Finanzas', 'Presupuestos, proyecciones, análisis de costos, control de gestión, conciliaciones'),
             skill('Software', 'Excel avanzado, Power Query, Power BI, SAP S/4HANA, Oracle'),
-            skill('Normativa', 'NIIF, Plan General Contable'),
+            skill('Normativa', 'NIIF, IFRS, IVA, Formulario 29, Código Tributario'),
           ],
           certs: [cert('Financial Modeling & Valuation Analyst (FMVA)', 'Corporate Finance Institute', '2022')],
-          languages: [language('Español', 'Nativo'), language('Inglés', 'Avanzado (C1)'), language('Francés', 'Básico (A2)')],
+          languages: [language('Español', 'Nativo'), language('Inglés', 'Avanzado (C1)'), language('Portugués', 'Básico (A2)')],
         },
       ),
   },
 
   jr: {
-    name: 'Primer empleo (recién egresado)',
+    name: 'Primer empleo (recién titulado)',
     build: () =>
       createResume(
         ['contact', 'summary', 'education', 'experience', 'projects', 'skills', 'certs', 'languages'],
         {
           contact: {
-            nombre: 'Diego Morales',
-            titular: 'Ingeniero industrial recién egresado',
-            email: 'diego.morales@correo.com',
-            telefono: '+51 900 000 000',
-            ciudad: 'Lima, Perú',
-            linkedin: 'linkedin.com/in/diegomorales',
+            nombre: 'Benjamín Tapia Cárcamo',
+            titular: 'Ingeniero civil industrial recién titulado',
+            email: 'benjamin.tapia@ejemplo.cl',
+            telefono: '+56 9 0000 3333',
+            ciudad: 'Valparaíso, Chile',
+            linkedin: 'linkedin.com/in/benjamin-tapia',
             web: '',
           },
           summary: {
             texto:
-              'Ingeniero industrial recién egresado con prácticas en logística y mejora de procesos. Manejo de Excel, Power BI y metodología Lean. Busco mi primera posición como analista de operaciones o de cadena de suministro.',
+              'Ingeniero civil industrial recién titulado con práctica profesional en logística y mejora de procesos. Manejo de Excel, Power BI y metodología Lean. Busco mi primer empleo como analista de operaciones o de cadena de suministro en el sector portuario o de retail.',
           },
           education: [
-            education('Ingeniería Industrial', 'Universidad de Lima', 'Lima', '2019', '2024',
-              'Tercio superior. Tesis: reducción de mermas en una planta de alimentos.'),
+            education('Ingeniería Civil Industrial', 'Pontificia Universidad Católica de Valparaíso', 'Valparaíso', '2018', '2024',
+              'Titulado con distinción. Memoria de título: reducción de mermas en una planta de alimentos.'),
           ],
           experience: [
-            experience('Practicante de logística', 'Distribuidora Pacífico', 'Lima', 'Ene 2025', 'Jul 2025', [
+            experience('Práctica profesional en logística', 'Distribuidora Costa Norte', 'San Antonio', 'Ene 2025', 'Jul 2025', [
               'Reduje un 18 % el tiempo de despacho al reorganizar el flujo de picking del almacén.',
               'Construí un tablero en Power BI para dar seguimiento a 30 indicadores de inventario.',
               'Levanté el mapa de procesos de 3 áreas y propuse 5 mejoras, 3 de ellas implementadas.',
             ]),
-            experience('Voluntario de educación financiera', 'Fundación Emprende Perú', 'Lima', 'Mar 2023', 'Dic 2023', [
-              'Capacité a 60 jóvenes de colegios públicos en finanzas personales.',
+            experience('Voluntario de educación financiera', 'Fundación Educa Futuro', 'Valparaíso', 'Mar 2023', 'Dic 2023', [
+              'Capacité a 60 jóvenes de liceos públicos en finanzas personales.',
               'Organicé 4 talleres con una asistencia promedio del 92 %.',
             ]),
           ],
           projects: [
-            project('Proyecto de tesis: reducción de mermas', '', [
+            project('Memoria de título: reducción de mermas', '', [
               'Reduje las mermas de una línea de producción del 6 % al 3,5 % con análisis de causa raíz.',
               'Propuse un plan de control validado por el jefe de planta.',
             ]),
@@ -209,7 +219,7 @@ export const EXAMPLES = {
             skill('Herramientas', 'Excel avanzado, Power BI, SQL básico, Minitab, AutoCAD'),
             skill('Habilidades blandas', 'Trabajo en equipo, comunicación, resolución de problemas'),
           ],
-          certs: [cert('Lean Six Sigma Yellow Belt', 'Instituto Peruano de Calidad', '2024')],
+          certs: [cert('Lean Six Sigma Yellow Belt', 'Instituto de Calidad Austral', '2024')],
           languages: [language('Español', 'Nativo'), language('Inglés', 'Intermedio (B1)')],
         },
       ),

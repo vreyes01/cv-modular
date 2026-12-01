@@ -94,7 +94,7 @@ describe('PDF', () => {
   });
 
   it('nombra el archivo con el nombre de la persona', () => {
-    assert.equal(pdfFileName(createFromExample('dev')), 'CV-camila-rojas.pdf');
+    assert.equal(pdfFileName(createFromExample('dev')), 'CV-francisca-soto-munoz.pdf');
     assert.equal(pdfFileName(createFromExample('blank')), 'CV-curriculum.pdf');
   });
 

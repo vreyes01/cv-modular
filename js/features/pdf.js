@@ -190,7 +190,7 @@ export function buildPdf(state) {
   return doc;
 }
 
-/** Nombre de archivo: "CV-camila-rojas.pdf". Las letras como Ł o ệ pasan a su base (l, e). */
+/** Nombre de archivo: "CV-francisca-soto-munoz.pdf". Las letras como Ł o ệ pasan a su base (l, e). */
 export function pdfFileName(state) {
   const slug = normalize(toPdfSafe(state.data.contact.nombre || '').text)
     .replace(/[^a-z0-9]+/g, '-')

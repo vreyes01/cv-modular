@@ -50,7 +50,7 @@ function renderHeader(contact) {
     : '<p class="p-title ph">Ej: Desarrolladora full stack</p>';
   const info = details
     ? `<p class="p-contact">${details}</p>`
-    : '<p class="p-contact ph">Ej: Bogotá, Colombia | +57 300 000 0000 | nombre@correo.com | linkedin.com/in/tu-perfil</p>';
+    : '<p class="p-contact ph">Ej: Santiago, Chile | +56 9 1234 5678 | nombre@correo.cl | linkedin.com/in/tu-perfil</p>';
 
   return (
     '<header>' +
